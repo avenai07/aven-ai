@@ -1,0 +1,137 @@
+# Aven AI
+
+> Digital Services, Custom Software & Practical AI for Every Business. Based in Kathmandu and delivering across all of Nepal—Aven AI builds fast websites, reliable software, cloud setup, search visibility, and practical AI tools for every industry.
+
+- Headquarters: Kathmandu Valley (Leading Hub) • Delivering All Over Nepal & Remote Worldwide
+- Website: https://project-0ai.web.app/
+- Contact: hello@avenai.digital | https://project-0ai.web.app/contact/
+- Full Context: https://project-0ai.web.app/llms-full.txt
+
+## Core Pages
+- [Services Overview](https://project-0ai.web.app/services/): Complete digital services across industries
+- [Pricing & Estimator](https://project-0ai.web.app/pricing/): Clear sprint, build, and monthly options
+- [Explore Hub](https://project-0ai.web.app/explore/): News, Content, Research, Projects & Experiments
+- [Locations in Nepal & Remote](https://project-0ai.web.app/locations/): Kathmandu leading hub & all 7 provinces
+- [FAQs](https://project-0ai.web.app/faq/): Common questions answered plainly
+- [Testimonials](https://project-0ai.web.app/testimonials/): Client reviews and outcomes
+- [About Aven AI](https://project-0ai.web.app/about/): Our team and approach
+
+## Services
+- [AI Assistants & Workflow Automation](https://project-0ai.web.app/services/ai-automation/): Aven AI builds practical AI assistants and automated workflows connected to your own website, docs, and CRM. Using models like NVIDIA Nemotron 550B behind safe server rules, your customers and staff get fast, accurate answers without risking private keys. (From $3,500, 2–6 weeks)
+- [Websites & Custom Web Software](https://project-0ai.web.app/services/web-app-engineering/): Aven AI designs and builds fast websites, online stores, and custom web dashboards that look sharp on every phone and let non-technical staff add or edit content anytime without touching code. (From $2,800, 2–8 weeks)
+- [Mobile Apps (iOS & Android)](https://project-0ai.web.app/services/mobile-app-development/): Aven AI builds reliable iOS and Android apps with clean navigation, offline caching, secure sign-in, and full Apple App Store and Google Play release handling. (From $5,500, 4–10 weeks)
+- [Cloud Hosting, DevOps & Reliability](https://project-0ai.web.app/services/cloud-devops/): Aven AI sets up fast, dependable hosting across Firebase, Cloudflare, Google Cloud, and AWS—automating deployments, backups, and monitoring while trimming wasted server spend. (From $2,500, 1–4 weeks)
+- [Data Pipelines & Business Dashboards](https://project-0ai.web.app/services/data-analytics-bi/): Aven AI connects your sales, billing, CRM, and operations tools into one clean database and builds simple live dashboards so leaders can see trends clearly without manual spreadsheet work. (From $3,200, 3–6 weeks)
+- [UI/UX Design & Brand Systems](https://project-0ai.web.app/services/ui-ux-product-design/): Aven AI designs clear, uncluttered websites, mobile interfaces, and reusable component libraries tested for readability and ease of use on both small phones and large monitors. (From $2,000, 1–4 weeks)
+- [SEO, AEO, GEO, LLMO & Conversion Growth](https://project-0ai.web.app/services/digital-marketing-seo-geo/): Aven AI structures your website for classic search engines (SEO), direct answer boxes (AEO), local city pages (GEO), AI citation files like llms.txt (LLMO), and higher visitor conversion (CRO). (From $1,800, 2–4 weeks + ongoing)
+- [Security Reviews & Compliance Readiness](https://project-0ai.web.app/services/cybersecurity-compliance/): Aven AI tests web apps, APIs, database permissions, and AI chatbots for common vulnerabilities while helping teams prepare clean technical controls for GDPR, HIPAA, and SOC 2. (From $2,400, 1–3 weeks)
+
+## Explore (News, Content, Research, Projects, Experiments)
+- [EXPERIMENTS: Lab 01: Ask Nemotron 550B to Outline Your Project Plan](https://project-0ai.web.app/explore/experiments/nemotron-process-mapper/): Use the Ask AI button on the bottom-right corner to test how Nemotron 550B outlines a practical project plan tailored to your industry.
+- [NEWS: Aven AI Opens Unified Digital & Nemotron 550B Service Practice](https://project-0ai.web.app/explore/news/aven-ai-platform-2026/): In December 2026, Aven AI brought its web engineering, AI automation, security, and search growth teams together into one clear delivery model.
+- [EXPERIMENTS: Lab 02: Updating a Static Website Without a Backend Server](https://project-0ai.web.app/explore/experiments/zero-build-cms-schema-lab/): This site itself demonstrates our no-server architecture: static HTML for speed, Cloud Firestore for instant live edits, and GitHub API publishing from the browser.
+- [CONTENT: A Plain-English Guide to SEO, AEO, GEO & AI Search in 2026](https://project-0ai.web.app/explore/content/aeo-geo-llmo-playbook/): To rank well in both Google and AI search tools, write in clear plain language, include short answer summaries near the top of key pages, add valid Schema.org JSON-LD, and publish a clean llms.txt file.
+- [RESEARCH: How Catalog Grounding Keeps Website Chatbots Accurate](https://project-0ai.web.app/explore/research/enterprise-agent-reliability-2026/): Giving Nemotron 550B structured website facts—services, timelines, pricing ranges, and real page links—cut inaccurate guesses from 18.4% down to 1.2% across 400 test questions.
+- [PROJECTS: Client Onboarding Portal & Policy Assistant for a FinTech Platform](https://project-0ai.web.app/explore/projects/fintech-rag-automation/): Aven AI rebuilt a FinTech company's public site and added a source-cited compliance assistant, cutting onboarding from 11 days to under 4 days and lifting qualified demos 3.1×.
+- [NEWS: Why We Test Every Website on Real Phones Before Anything Else](https://project-0ai.web.app/explore/news/zero-cls-mobile-first-standard/): Aven AI designs for small phone screens first and keeps page layouts lightweight so visitors never wait on slow scripts or hit broken horizontal scrolling.
+- [CONTENT: Picking the Right Tech Stack for Healthcare, Finance, and Retail](https://project-0ai.web.app/explore/content/choosing-digital-architecture-by-sector/): Choose tools based on privacy rules and team maintenance needs—keep static pages fast on edge hosting, lock database rules with proper sign-in, and isolate AI keys server-side.
+- [PROJECTS: Online Booking & Local Clinic Pages for 18 Regional Health Clinics](https://project-0ai.web.app/explore/projects/healthcare-patient-triage-platform/): Aven AI unified 18 medical clinics onto one simple mobile booking flow with clear local SEO pages, increasing online bookings 148% while lowering front-desk call load by 41%.
+- [RESEARCH: Do Clean llms.txt & Schema Files Help AI Search Tools Cite Small Businesses?](https://project-0ai.web.app/explore/research/llms-txt-citation-lift-study/): Service sites with clear plain-English pricing, structured FAQs, and `/llms.txt` files were cited 2.6× more accurately in AI search answers after 60 days.
+
+## Locations
+- [Kathmandu Valley (Leading Hub: Kathmandu, Lalitpur & Bhaktapur)](https://project-0ai.web.app/locations/kathmandu-valley/): Our primary headquarters serving Kathmandu, Lalitpur (Patan), and Bhaktapur with in-person consultations, custom web & mobile engineering, eSewa/Khalti/ConnectIPS integrations, and local search growth.
+- [Pokhara & Gandaki Province](https://project-0ai.web.app/locations/pokhara-gandaki/): Helping hotels, travel agencies, clinics, and local businesses in Pokhara and Gandaki launch fast mobile booking websites, local map visibility, and AI customer assistants.
+- [Biratnagar, Dharan & Eastern Nepal](https://project-0ai.web.app/locations/biratnagar-eastern-nepal/): Serving trading firms, factories, colleges, and healthcare centers across Biratnagar, Itahari, Dharan, and Jhapa with reliable portals and reporting dashboards.
+- [Chitwan, Butwal & Lumbini Corridor](https://project-0ai.web.app/locations/chitwan-butwal-lumbini/): Supporting growing enterprises across Bharatpur, Butwal, Bhairahawa, Hetauda, and Birgunj with fast digital platforms and automated customer inquiry tools.
+- [All Over Nepal (All 7 Provinces)](https://project-0ai.web.app/locations/nepal-nationwide/): From Koshi and Madhesh to Bagmati, Gandaki, Lumbini, Karnali, and Sudurpashchim—including Nepalgunj, Surkhet, Janakpur, and Dhangadhi—we deliver reliable digital solutions across Nepal.
+- [International Remote Delivery](https://project-0ai.web.app/locations/global-remote/): Alongside our main operations across Nepal, we partner remotely with businesses in North America, Europe, the Middle East, and Asia-Pacific.
+
+
+
+
+---
+
+
+
+## Delivery Process
+
+### 01. Talk & Review (Days 1–4)
+We listen to how your business works, review what you already have, and agree on clear goals.
+
+### 02. Plan & Design (Week 1–2)
+We sketch clean screens for phones and desktops, plan your database, and lock in scope and budget.
+
+### 03. Build in Weekly Steps (Weeks 2–6+)
+You see real progress every week while we build your website, app, or AI tools and test early.
+
+### 04. Test & Launch (Final Sprint)
+We verify mobile speed, security rules, and search setup, then launch cleanly with zero downtime.
+
+### 05. Support & Improve (Ongoing)
+Edit any service, news item, or page yourself in Admin Studio—or partner with us as you grow.
+
+
+
+## Pricing Tiers
+
+### Starter Sprint — $1,800 – $3,500 (Fixed Sprint (2–3 Weeks))
+Great for businesses needing a clean multi-page website, strong search foundation, Admin CMS, or focused AI chatbot.
+- Mobile-first multi-page website
+- Technical SEO, JSON-LD & llms.txt included
+- No-code Admin Studio to edit pages & images
+- Grounded AI chatbot setup
+- 2 weeks post-launch support
+
+### Growth Build — $4,500 – $9,500 (Project or Monthly Plan)
+Built for growing teams needing custom web/mobile software, AI workflow automation, analytics, and multi-city search growth.
+- Custom software + CRM / payment integrations
+- Private document AI (RAG) & automated tasks
+- Local & sector landing pages for search growth
+- Weekly live demos & clear milestones
+- Priority updates and conversion tracking
+
+### Dedicated Pod — From $12,000 / mo (Monthly Retainer)
+A dedicated engineering, AI, cloud, design, and security team working alongside your leadership on ongoing products.
+- Dedicated full-stack, AI, cloud & UX specialists
+- SOC 2, HIPAA & GDPR readiness controls
+- Custom AI model evaluation & safety testing
+- 24/7 monitoring & uptime SLA
+- Quarterly roadmap planning
+
+### 5-Day Audit & Plan — $950 (One-Time Review)
+Get a plain-English review of your current site, mobile speed, SEO, and AI opportunities—credited 100% if you build with us.
+- Full mobile speed, UX & search audit
+- Practical AI automation cost/ROI estimate
+- Step-by-step roadmap with fixed pricing
+- Credited in full toward any project within 30 days
+
+
+
+## Frequently Asked Questions
+
+### What digital services does Aven AI offer?
+We cover websites and custom web software, mobile apps, AI chatbots and task automation, cloud hosting and DevOps, data dashboards, UI/UX design, search optimization (SEO, AEO, GEO, LLMO), and security reviews.
+
+### Which industries do you work with?
+We work across almost every sector—including Healthcare, Finance, Online Retail, Software/SaaS, Education, Real Estate, Manufacturing & Logistics, Legal, Media, and Energy—adapting each build to your industry's rules.
+
+### How does Aven AI run a project from start to finish?
+Every project follows five simple steps: (1) Talk & Review goals, (2) Plan & Design screens, (3) Build in weekly demos, (4) Test speed, security, and launch, and (5) Support & ongoing improvements.
+
+### How soon can we start and launch?
+We usually start discovery within 2 business days. Smaller website or chatbot sprints launch in 2–3 weeks; larger custom apps typically launch in 4–10 weeks.
+
+### Can we add or change services, news, research, and images without redesigning anything?
+Yes. Open the Admin Studio (/admin/) anytime to add, edit, or delete services, news, projects, FAQs, locations, pricing, and online image URLs. You can also draft entries using Nemotron 550B AI or push files straight to GitHub.
+
+### How do you help websites show up in both Google and AI tools?
+We keep HTML clean and mobile-fast, add valid Schema.org JSON-LD and sitemap.xml for search engines, write clear summary answers for featured snippets, and publish llms.txt so AI tools read accurate facts about your business.
+
+### How does pricing work and who owns the code?
+Fixed sprints start at $1,800, or you can begin with a $950 5-day audit credited toward your build. Once paid, 100% of your code, content, and design files belong to you.
+
+### How does the Aven AI website chatbot work?
+The floating Ask AI button uses NVIDIA Nemotron 3 Ultra 550B connected to our live service catalog, FAQs, pricing, and delivery steps—giving visitors fast, helpful answers and direct links to the right page.
+
+### Where is Aven AI based, and do you deliver outside Kathmandu across all of Nepal?
+Yes. Kathmandu Valley (Kathmandu, Lalitpur, and Bhaktapur) is our leading hub, and we actively deliver digital services across all 7 provinces of Nepal—including Pokhara, Biratnagar, Chitwan, Butwal, Birgunj, Nepalgunj, and Dhangadhi—alongside remote global clients.

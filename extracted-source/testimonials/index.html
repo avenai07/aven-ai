@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Testimonials &amp; Reviews — Aven AI</title>
+  <meta name="description" content="Verified client reviews and measurable outcomes from organizations working with Aven AI across sectors.">
+  <link rel="canonical" href="https://project-0ai.web.app/testimonials/">
+  <link rel="icon" href="/assets/img/theme/favicon.png" type="image/png">
+  <script>document.documentElement.classList.add('aven-js');</script>
+  <link rel="stylesheet" href="/assets/theme/aven.min.css">
+  <link rel="stylesheet" href="/assets/css/aven-addons.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Aven AI",
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "6" }
+  }
+  </script>
+</head>
+<body class="aven">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" data-autohide data-shared-header></header>
+
+  <main id="main-content">
+    <section class="page-intro dark">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Reviews</span></nav>
+        <p class="eyebrow eyebrow--rule">Client stories · 5.0 / 5 rating</p>
+        <h1>What clients say about working with us.</h1>
+        <p class="lead page-description">Filter reviews by industry or share feedback from your project—stored in Firestore and moderated via Admin Studio.</p>
+      </div>
+    </section>
+
+    <section class="paper section-pad">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-bar-row">
+            <label for="review-sector-filter" class="label" style="margin:0;">Filter by Industry:</label>
+            <select id="review-sector-filter" class="select"></select>
+          </div>
+        </div>
+        <div class="grid grid--3" data-hydrate="testimonials-catalog"></div>
+      </div>
+    </section>
+
+    <section class="sand section-pad">
+      <div class="container container--narrow">
+        <div class="section-heading">
+          <div><p class="eyebrow">Leave a review</p><h2>Share your experience.</h2></div>
+        </div>
+        <form id="submit-review-form" class="contact-form glass glass--light">
+          <div class="form-body">
+            <div class="form-row">
+              <div class="form-field"><label for="rev-name">Your Name *</label><input id="rev-name" required></div>
+              <div class="form-field"><label for="rev-role">Role / Title</label><input id="rev-role"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-field"><label for="rev-company">Company</label><input id="rev-company"></div>
+              <div class="form-field"><label for="rev-sector">Industry Sector</label><input id="rev-sector" placeholder="e.g. Finance & Banking"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-field"><label for="rev-service">Service Delivered</label><input id="rev-service" placeholder="e.g. Websites & Software"></div>
+              <div class="form-field"><label for="rev-outcome">Headline Result</label><input id="rev-outcome" placeholder="e.g. +140% Online Bookings"></div>
+            </div>
+            <div class="form-field">
+              <label for="rev-rating">Rating (1–5)</label>
+              <select id="rev-rating" class="select">
+                <option value="5">5 — Exceptional</option>
+                <option value="4">4 — Great</option>
+                <option value="3">3 — Good</option>
+                <option value="2">2 — Fair</option>
+                <option value="1">1 — Needs work</option>
+              </select>
+            </div>
+            <div class="form-field"><label for="rev-quote">Your Review *</label><textarea id="rev-quote" rows="4" required placeholder="How did Aven AI help your team?"></textarea></div>
+            <button type="submit" class="button button--primary">Submit review</button>
+            <div id="review-form-status" class="mt-3"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer dark" data-shared-footer></footer>
+  <script src="/assets/theme/aven.js" defer></script>
+  <script src="/assets/js/chat-config.js"></script>
+  <script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>

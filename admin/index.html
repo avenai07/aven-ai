@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Studio — Aven AI</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/img/theme/favicon.png" type="image/png">
+  <script>document.documentElement.classList.add('aven-js');</script>
+  <link rel="stylesheet" href="/assets/theme/aven.min.css">
+  <link rel="stylesheet" href="/assets/css/aven-addons.css">
+</head>
+<body class="aven" data-no-chatbot>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" data-autohide data-shared-header></header>
+
+  <main id="main-content">
+    <section class="page-intro dark" style="padding-bottom:48px;">
+      <div class="container">
+        <div class="between" style="flex-wrap:wrap;">
+          <div>
+            <p class="eyebrow eyebrow--rule">No-Code CMS + Nemotron 550B + GitHub API</p>
+            <h1 style="font-size:clamp(36px,4.5vw,56px);">Aven AI Admin Studio</h1>
+          </div>
+          <div class="cluster">
+            <a class="button button--secondary button--sm" href="/">View live site ↗</a>
+            <button type="button" id="admin-signout-btn" class="button button--secondary button--sm" style="display:none;">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper section-pad--sm admin-shell">
+      <div class="container">
+        <div id="admin-auth-banner" style="margin-bottom:16px;"></div>
+
+        <div class="cluster" style="margin-bottom:24px;">
+          <form id="admin-login-form" class="cluster" style="flex:1;min-width:0;">
+            <input id="admin-email" class="input" type="email" placeholder="Admin email" required style="flex:1;min-width:180px;">
+            <input id="admin-password" class="input" type="password" placeholder="Password" required style="flex:1;min-width:160px;">
+            <button type="submit" class="button button--primary button--sm">Sign in (Firebase Auth)</button>
+          </form>
+          <button type="button" id="admin-test-bypass-btn" class="button button--accent button--sm">Enter Open-Rules Test Mode</button>
+        </div>
+
+        <div id="admin-toast" style="margin-bottom:16px;"></div>
+
+        <div id="admin-workspace" style="display:none;">
+          <div class="admin-panel" style="margin-bottom:20px;display:grid;gap:12px;">
+            <div class="between" style="flex-wrap:wrap;gap:12px;">
+              <div class="cluster" style="--cluster:10px;">
+                <button type="button" id="admin-seed-btn" class="button button--primary button--sm">1-Click Seed Firestore</button>
+                <button type="button" id="admin-sync-local-btn" class="button button--secondary button--sm">Sync Online → Local Disk</button>
+                <button type="button" id="admin-sync-gh-btn" class="button button--accent button--sm">Push Online → GitHub</button>
+                <button type="button" id="admin-pull-gh-btn" class="button button--secondary button--sm">Pull GitHub → Online + Local</button>
+                <button type="button" id="admin-refresh-btn" class="button button--secondary button--sm">Refresh data</button>
+                <button type="button" id="admin-test-fb-btn" class="button button--secondary button--sm">Test Firebase</button>
+                <button type="button" id="admin-download-seo-btn" class="button button--secondary button--sm">Download SEO Pack</button>
+              </div>
+              <span id="admin-fb-status" class="small muted">Connected to Firebase <code>project-0ai</code> (SDK 13.4.0 + REST fallback).</span>
+            </div>
+            <div class="cluster small" style="--cluster:18px;padding-top:10px;border-top:1px solid var(--t-line);">
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;">
+                <input type="checkbox" id="admin-auto-local"> Auto-sync local disk files after every CMS edit
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;">
+                <input type="checkbox" id="admin-auto-gh"> Auto-commit <code>data/site-catalog.json</code> to GitHub after every CMS edit
+              </label>
+            </div>
+          </div>
+
+          <div class="admin-kpis" id="admin-kpi-strip" aria-label="Site activity summary"></div>
+
+          <div class="admin-tabs" id="admin-tabs">
+            <button type="button" class="filter-pill active chip is-active" data-tab="services">Services</button>
+            <button type="button" class="filter-pill chip" data-tab="explore">Explore</button>
+            <button type="button" class="filter-pill chip" data-tab="locations">Locations (Nepal)</button>
+            <button type="button" class="filter-pill chip" data-tab="faqs">FAQs</button>
+            <button type="button" class="filter-pill chip" data-tab="reviews">Testimonials</button>
+            <button type="button" class="filter-pill chip" data-tab="pricing">Pricing</button>
+            <button type="button" class="filter-pill chip" data-tab="leads">Leads Inbox</button>
+            <button type="button" class="filter-pill chip" data-tab="monitor">Monitor &amp; Activity</button>
+            <button type="button" class="filter-pill chip" data-tab="github">GitHub Repo &amp; Files</button>
+            <button type="button" class="filter-pill chip" data-tab="settings">Site Settings</button>
+          </div>
+
+          <div class="admin-layout">
+            <section class="admin-panel" id="admin-editor-container"></section>
+            <section class="admin-panel" id="admin-list-container"></section>
+          </div>
+
+          <section class="admin-panel mt-5">
+            <h2>GitHub Credentials (Saved in Firebase) &amp; 3-Way Sync</h2>
+            <p id="gh-proxy-note" class="small muted mt-2">Firebase is already hardcoded in client code; GitHub credentials stay configurable here. Save your GitHub repository &amp; Personal Access Token (PAT) into Cloud Firestore (<code>admin_secrets/github</code>) so you can use or change it anytime from any device—or leave the token blank when using <code>github_tokens.txt</code> locally via <code>dev-server.mjs</code>.</p>
+            <div class="form-row mt-4">
+              <div class="form-field"><label for="gh-owner">GitHub Username / Org</label><input id="gh-owner" class="input" value="avenai07" placeholder="e.g. avenai07"></div>
+              <div class="form-field"><label for="gh-repo">Repository Name</label><input id="gh-repo" class="input" value="aven-ai" placeholder="e.g. aven-ai"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-field"><label for="gh-branch">Target Branch</label><input id="gh-branch" class="input" value="main"></div>
+              <div class="form-field">
+                <label for="gh-token">GitHub Personal Access Token (Fine-Grained PAT — stored in Firebase <code>admin_secrets/github</code>)</label>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <input id="gh-token" class="input mono" type="password" placeholder="Paste fine-grained PAT here to save in Firebase (or leave blank for local server)" style="flex:1;min-width:0;">
+                  <button type="button" id="gh-toggle-token-btn" class="button button--secondary button--sm">Show</button>
+                </div>
+              </div>
+            </div>
+            <div class="cluster mt-3">
+              <button type="button" id="gh-save-fb-btn" class="button button--accent button--sm">Save GitHub Key to Firebase</button>
+              <button type="button" id="gh-clear-fb-btn" class="button button--ghost button--sm">Clear Key in Firebase</button>
+              <button type="button" id="gh-test-btn" class="button button--secondary button--sm">Test GitHub connection</button>
+              <button type="button" id="gh-sync-json-btn" class="button button--secondary button--sm">Commit data/site-catalog.json Only</button>
+              <button type="button" id="gh-publish-btn" class="button button--primary button--sm">Commit full live site &amp; SEO pack</button>
+              <button type="button" id="gh-pull-btn" class="button button--secondary button--sm">Pull Latest from GitHub → Online + Local</button>
+            </div>
+            <p id="gh-status" class="small mt-2"></p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer dark" data-shared-footer></footer>
+  <script src="/assets/theme/aven.js" defer></script>
+  <script src="/assets/js/chat-config.js"></script>
+  <script type="module" src="/assets/js/app.js"></script>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

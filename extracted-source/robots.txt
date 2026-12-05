@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /firebase/
+Disallow: /scripts/
+Disallow: /workers/
+Disallow: /dev-server.mjs
+
+# Explicitly welcome AI search & answer engine crawlers (AIO / GEO / LLMO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://project-0ai.web.app/sitemap.xml

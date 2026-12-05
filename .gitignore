@@ -1,0 +1,12 @@
+nvidia_api_keys_and details.txt
+github_tokens.txt
+workers/chat-proxy.js
+*tokens*.txt
+*keys*.txt
+.env
+.env.*
+.firebase/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

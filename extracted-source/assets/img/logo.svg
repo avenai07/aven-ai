@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" fill="none" role="img" aria-label="Aven AI">
+  <rect x="2" y="4" width="32" height="32" rx="8" fill="#1E3A8A"/>
+  <path d="M18 11L25.5 28H21.8L20.1 24H15.9L14.2 28H10.5L18 11ZM18 16.5L16.8 20.6H19.2L18 16.5Z" fill="#FAF9F6"/>
+  <text x="44" y="26.5" font-family="'DM Sans', system-ui, sans-serif" font-weight="700" font-size="21" letter-spacing="-0.03em" fill="currentColor">Aven <tspan fill="#1E3A8A">AI</tspan></text>
+</svg>

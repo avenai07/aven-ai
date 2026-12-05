@@ -1,0 +1,74 @@
+rules_version = '2';
+
+// Hardened production rules for Aven AI (project-0ai).
+// Deploy before launching publicly: firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Public catalog collections: anyone can read; only authenticated admins can write.
+    match /services/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+    match /explore_items/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+    match /faqs/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+    match /locations/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+    match /pricing_tiers/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+    match /site_config/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    // Reviews: visitors see only published reviews; public submissions must enter as "pending".
+    match /reviews/{docId} {
+      allow read: if resource.data.status == "published" || isSignedIn();
+      allow create: if request.resource.data.status == "pending"
+        && request.resource.data.name is string
+        && request.resource.data.quote is string
+        && request.resource.data.rating is number
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5;
+      allow update, delete: if isSignedIn();
+    }
+
+    // Private admin-only settings (e.g. GitHub API keys/repo config stored in Firestore).
+    match /admin_secrets/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // Leads, subscribers, AI chat logs & activity logs: visitors can create entries; only admins can read or update.
+    match /leads/{docId} {
+      allow create: if request.resource.data.name is string
+        && request.resource.data.email is string;
+      allow read, update, delete: if isSignedIn();
+    }
+    match /subscribers/{docId} {
+      allow create: if request.resource.data.email is string;
+      allow read, update, delete: if isSignedIn();
+    }
+    match /chat_logs/{docId} {
+      allow create: if request.resource.data.userMessage is string;
+      allow read, update, delete: if isSignedIn();
+    }
+    match /activity_logs/{docId} {
+      allow create: if request.resource.data.category is string
+        && request.resource.data.action is string;
+      allow read, update, delete: if isSignedIn();
+    }
+  }
+}

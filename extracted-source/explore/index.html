@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Aven AI — News, Content, Research, Projects &amp; Experiments</title>
+  <meta name="description" content="Explore Aven AI's updates, guides, research tests, client projects, and working R&D experiments.">
+  <link rel="canonical" href="https://project-0ai.web.app/explore/">
+  <link rel="icon" href="/assets/img/theme/favicon.png" type="image/png">
+  <script>document.documentElement.classList.add('aven-js');</script>
+  <link rel="stylesheet" href="/assets/theme/aven.min.css">
+  <link rel="stylesheet" href="/assets/css/aven-addons.css">
+</head>
+<body class="aven">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" data-autohide data-shared-header></header>
+
+  <main id="main-content">
+    <section class="page-intro dark">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Explore</span></nav>
+        <p class="eyebrow eyebrow--rule">Explore Aven AI</p>
+        <h1>News, guides, research, projects &amp; experiments.</h1>
+        <p class="lead page-description">Read our latest updates, plain-English guides, measured benchmarks, client case studies, and R&amp;D labs.</p>
+        <div class="intro-index">
+          <a href="/explore/news/"><strong>News</strong> <span>Updates</span></a>
+          <a href="/explore/content/"><strong>Content</strong> <span>Playbooks</span></a>
+          <a href="/explore/research/"><strong>Research</strong> <span>Benchmarks</span></a>
+          <a href="/explore/projects/"><strong>Projects</strong> <span>Case studies</span></a>
+          <a href="/explore/experiments/"><strong>Experiments</strong> <span>Labs</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper section-pad">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-bar-row">
+            <div class="pill-group" id="explore-type-pills">
+              <button type="button" class="chip is-active" data-type="all">All</button>
+              <button type="button" class="chip" data-type="news">News</button>
+              <button type="button" class="chip" data-type="content">Content</button>
+              <button type="button" class="chip" data-type="research">Research</button>
+              <button type="button" class="chip" data-type="projects">Projects</button>
+              <button type="button" class="chip" data-type="experiments">Experiments</button>
+            </div>
+            <input id="explore-search-input" class="input" type="search" placeholder="Search articles, studies, projects...">
+          </div>
+        </div>
+        <div class="grid grid--3" data-hydrate="explore-catalog" data-explore-filter="all"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer dark" data-shared-footer></footer>
+  <script src="/assets/theme/aven.js" defer></script>
+  <script src="/assets/js/chat-config.js"></script>
+  <script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>

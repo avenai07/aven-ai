@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updatedAt": "2026-12-05T18:20:17.450Z",
+  "updatedAt": "2026-12-05T19:08:33.877Z",
   "site_config": {
     "brandName": "Aven AI",
     "legalName": "Aven AI Digital Systems Inc.",
@@ -28,16 +28,16 @@
     ],
     "deliveryProcess": [
       {
-        "title": "Talk & Review",
         "summary": "We listen to how your business works, review what you already have, and agree on clear goals.",
         "step": "01",
+        "title": "Talk & Review",
         "duration": "Days 1–4"
       },
       {
         "duration": "Week 1–2",
-        "summary": "We sketch clean screens for phones and desktops, plan your database, and lock in scope and budget.",
         "step": "02",
-        "title": "Plan & Design"
+        "title": "Plan & Design",
+        "summary": "We sketch clean screens for phones and desktops, plan your database, and lock in scope and budget."
       },
       {
         "title": "Build in Weekly Steps",
@@ -47,15 +47,15 @@
       },
       {
         "title": "Test & Launch",
-        "step": "04",
+        "summary": "We verify mobile speed, security rules, and search setup, then launch cleanly with zero downtime.",
         "duration": "Final Sprint",
-        "summary": "We verify mobile speed, security rules, and search setup, then launch cleanly with zero downtime."
+        "step": "04"
       },
       {
         "summary": "Edit any service, news item, or page yourself in Admin Studio—or partner with us as you grow.",
+        "title": "Support & Improve",
         "step": "05",
-        "duration": "Ongoing",
-        "title": "Support & Improve"
+        "duration": "Ongoing"
       }
     ],
     "id": "main"
@@ -63,7 +63,27 @@
   "services": [
     {
       "id": "svc-ai-automation",
-      "quickAnswer": "Aven AI builds practical AI assistants and automated workflows connected to your own website, docs, and CRM. Using models like NVIDIA Nemotron 550B behind safe server rules, your customers and staff get fast, accurate answers without risking private keys.",
+      "title": "AI Assistants & Workflow Automation",
+      "category": "AI & Automation",
+      "imageUrl": "/assets/img/covers/ai-automation.svg",
+      "tagline": "Helpful chatbots, document search (RAG), and everyday task automation wired safely into your tools.",
+      "techStack": [
+        "NVIDIA Nemotron 550B",
+        "Cloudflare Workers",
+        "Firebase Firestore",
+        "Python / Node.js",
+        "REST APIs"
+      ],
+      "order": 1,
+      "deliverables": [
+        "Website AI chatbot trained on your pages, pricing, and process",
+        "Automated email, ticket, and CRM data workflows",
+        "Private document search (RAG) that cites real sources",
+        "Cost limits, human review steps, and safety guardrails"
+      ],
+      "imageAlt": "Connected nodes representing Aven AI assistants and workflow automation",
+      "startingPrice": "$3,500",
+      "slug": "ai-automation",
       "sectors": [
         "Healthcare & Clinics",
         "Finance & Banking",
@@ -71,20 +91,9 @@
         "Online Stores & Retail",
         "Factories & Logistics"
       ],
-      "order": 1,
-      "title": "AI Assistants & Workflow Automation",
-      "imageUrl": "/assets/img/covers/ai-automation.svg",
-      "timeline": "2–6 weeks",
-      "imageAlt": "Connected nodes representing Aven AI assistants and workflow automation",
-      "tagline": "Helpful chatbots, document search (RAG), and everyday task automation wired safely into your tools.",
       "status": "published",
-      "featured": true,
-      "deliverables": [
-        "Website AI chatbot trained on your pages, pricing, and process",
-        "Automated email, ticket, and CRM data workflows",
-        "Private document search (RAG) that cites real sources",
-        "Cost limits, human review steps, and safety guardrails"
-      ],
+      "quickAnswer": "Aven AI builds practical AI assistants and automated workflows connected to your own website, docs, and CRM. Using models like NVIDIA Nemotron 550B behind safe server rules, your customers and staff get fast, accurate answers without risking private keys.",
+      "timeline": "2–6 weeks",
       "faqs": [
         {
           "a": "Yes. Whenever you add a service, price, or article in Admin Studio, the chatbot reads the updated catalog right away.",
@@ -95,49 +104,24 @@
           "q": "How do you keep AI answers accurate?"
         }
       ],
-      "slug": "ai-automation",
-      "techStack": [
-        "NVIDIA Nemotron 550B",
-        "Cloudflare Workers",
-        "Firebase Firestore",
-        "Python / Node.js",
-        "REST APIs"
-      ],
-      "startingPrice": "$3,500",
-      "category": "AI & Automation"
+      "featured": true
     },
     {
       "id": "svc-web-app-engineering",
-      "category": "Software & Web Engineering",
-      "order": 2,
+      "quickAnswer": "Aven AI designs and builds fast websites, online stores, and custom web dashboards that look sharp on every phone and let non-technical staff add or edit content anytime without touching code.",
+      "startingPrice": "$2,800",
       "status": "published",
-      "featured": true,
-      "title": "Websites & Custom Web Software",
-      "techStack": [
-        "HTML5 / CSS3 / JS",
-        "Node.js / TypeScript",
-        "React / Next.js",
-        "Firebase Firestore",
-        "eSewa / Khalti / Stripe"
-      ],
+      "category": "Software & Web Engineering",
+      "slug": "web-app-engineering",
+      "imageUrl": "/assets/img/covers/web-engineering.svg",
       "faqs": [
         {
           "a": "Yes. Your built-in Admin panel lets you add, edit, or remove any page item and preview online images before saving.",
           "q": "Can we update text, services, and photos ourselves after launch?"
         }
       ],
-      "slug": "web-app-engineering",
       "tagline": "Clean, mobile-friendly websites, customer portals, and business software that your team can update easily.",
-      "timeline": "2–8 weeks",
-      "startingPrice": "$2,800",
-      "deliverables": [
-        "Mobile-first website built with clean HTML, CSS, and JavaScript",
-        "Easy Admin panel connected to Firebase Firestore or GitHub",
-        "Customer accounts, bookings, eSewa / Khalti / ConnectIPS / Stripe payments, and dashboards",
-        "Search-friendly structure, fast page load, and accessibility checks"
-      ],
       "imageAlt": "Clean layout illustration representing Aven AI web development",
-      "imageUrl": "/assets/img/covers/web-engineering.svg",
       "sectors": [
         "Software & B2B Companies",
         "Online Stores & Retail",
@@ -145,25 +129,48 @@
         "Real Estate & Property",
         "Media & Hospitality"
       ],
-      "quickAnswer": "Aven AI designs and builds fast websites, online stores, and custom web dashboards that look sharp on every phone and let non-technical staff add or edit content anytime without touching code."
+      "title": "Websites & Custom Web Software",
+      "timeline": "2–8 weeks",
+      "techStack": [
+        "HTML5 / CSS3 / JS",
+        "Node.js / TypeScript",
+        "React / Next.js",
+        "Firebase Firestore",
+        "eSewa / Khalti / Stripe"
+      ],
+      "deliverables": [
+        "Mobile-first website built with clean HTML, CSS, and JavaScript",
+        "Easy Admin panel connected to Firebase Firestore or GitHub",
+        "Customer accounts, bookings, eSewa / Khalti / ConnectIPS / Stripe payments, and dashboards",
+        "Search-friendly structure, fast page load, and accessibility checks"
+      ],
+      "featured": true,
+      "order": 2
     },
     {
       "id": "svc-mobile-app-development",
-      "tagline": "Smooth iPhone and Android apps built for everyday reliability, offline support, and push notifications.",
-      "imageUrl": "/assets/img/covers/mobile-apps.svg",
+      "quickAnswer": "Aven AI builds reliable iOS and Android apps with clean navigation, offline caching, secure sign-in, and full Apple App Store and Google Play release handling.",
+      "category": "Mobile Engineering",
       "order": 3,
       "title": "Mobile Apps (iOS & Android)",
+      "imageUrl": "/assets/img/covers/mobile-apps.svg",
+      "tagline": "Smooth iPhone and Android apps built for everyday reliability, offline support, and push notifications.",
+      "sectors": [
+        "Healthcare & Clinics",
+        "Online Stores & Retail",
+        "Finance & Banking",
+        "Schools & EdTech",
+        "Energy & Transport"
+      ],
       "status": "published",
-      "featured": true,
-      "category": "Mobile Engineering",
-      "startingPrice": "$5,500",
+      "imageAlt": "Minimal mobile interface illustration for iOS and Android apps",
       "deliverables": [
         "Cross-platform iOS & Android builds or native Swift/Kotlin apps",
         "Offline mode, push alerts, and biometric login",
         "Live order tracking, bookings, and chat features",
         "Full App Store & Google Play approval support"
       ],
-      "imageAlt": "Minimal mobile interface illustration for iOS and Android apps",
+      "slug": "mobile-app-development",
       "techStack": [
         "Flutter",
         "React Native",
@@ -172,27 +179,32 @@
         "WebSockets"
       ],
       "timeline": "4–10 weeks",
-      "quickAnswer": "Aven AI builds reliable iOS and Android apps with clean navigation, offline caching, secure sign-in, and full Apple App Store and Google Play release handling.",
       "faqs": [
         {
           "a": "Yes, we prepare screenshots, privacy forms, build signing, and submission through approval.",
           "q": "Do you handle App Store and Play Store publishing?"
         }
       ],
-      "slug": "mobile-app-development",
-      "sectors": [
-        "Healthcare & Clinics",
-        "Online Stores & Retail",
-        "Finance & Banking",
-        "Schools & EdTech",
-        "Energy & Transport"
-      ]
+      "featured": true,
+      "startingPrice": "$5,500"
     },
     {
       "id": "svc-cloud-devops",
-      "order": 4,
-      "startingPrice": "$2,500",
+      "techStack": [
+        "Firebase Hosting",
+        "Cloudflare Workers",
+        "AWS / GCP",
+        "Docker",
+        "GitHub Actions"
+      ],
       "imageAlt": "Cloud architecture and deployment illustration",
+      "faqs": [
+        {
+          "a": "Yes. We build on clean static HTML/JS + Firebase Spark free tier or Cloudflare Workers so you can start free and grow smoothly.",
+          "q": "Can our website run on free hosting first and scale later?"
+        }
+      ],
+      "timeline": "1–4 weeks",
       "title": "Cloud Hosting, DevOps & Reliability",
       "sectors": [
         "Software & B2B Companies",
@@ -201,36 +213,31 @@
         "Media & Hospitality",
         "Legal & Public Sector"
       ],
-      "timeline": "1–4 weeks",
-      "faqs": [
-        {
-          "a": "Yes. We build on clean static HTML/JS + Firebase Spark free tier or Cloudflare Workers so you can start free and grow smoothly.",
-          "q": "Can our website run on free hosting first and scale later?"
-        }
-      ],
+      "order": 4,
       "slug": "cloud-devops",
-      "category": "Cloud & DevOps",
-      "quickAnswer": "Aven AI sets up fast, dependable hosting across Firebase, Cloudflare, Google Cloud, and AWS—automating deployments, backups, and monitoring while trimming wasted server spend.",
       "status": "published",
       "featured": true,
-      "imageUrl": "/assets/img/covers/cloud-devops.svg",
-      "tagline": "Dependable cloud setup, automated deployments, backups, and lower monthly server costs.",
+      "category": "Cloud & DevOps",
+      "quickAnswer": "Aven AI sets up fast, dependable hosting across Firebase, Cloudflare, Google Cloud, and AWS—automating deployments, backups, and monitoring while trimming wasted server spend.",
       "deliverables": [
         "Free-tier or scalable production hosting on Firebase, Cloudflare, or AWS",
         "Automated GitHub deployments and safe rollbacks",
         "Daily backups, uptime alerts, and error tracking",
         "Monthly cloud cost cleanup without slowing your site"
       ],
-      "techStack": [
-        "Firebase Hosting",
-        "Cloudflare Workers",
-        "AWS / GCP",
-        "Docker",
-        "GitHub Actions"
-      ]
+      "imageUrl": "/assets/img/covers/cloud-devops.svg",
+      "tagline": "Dependable cloud setup, automated deployments, backups, and lower monthly server costs.",
+      "startingPrice": "$2,500"
     },
     {
       "id": "svc-data-analytics-bi",
+      "title": "Data Pipelines & Business Dashboards",
+      "deliverables": [
+        "Automatic syncing from Stripe, Shopify, HubSpot, SQL, and Sheets",
+        "Clear executive dashboards for revenue, ops, and retention",
+        "Simple sales & demand forecasting models",
+        "Role-based permissions and clean data validation"
+      ],
       "techStack": [
         "BigQuery",
         "PostgreSQL",
@@ -238,8 +245,6 @@
         "Looker Studio",
         "Firestore"
       ],
-      "quickAnswer": "Aven AI connects your sales, billing, CRM, and operations tools into one clean database and builds simple live dashboards so leaders can see trends clearly without manual spreadsheet work.",
-      "order": 5,
       "sectors": [
         "Finance & Banking",
         "Factories & Logistics",
@@ -248,59 +253,42 @@
         "Energy & Transport"
       ],
       "imageUrl": "/assets/img/covers/data-analytics.svg",
-      "title": "Data Pipelines & Business Dashboards",
-      "status": "published",
-      "deliverables": [
-        "Automatic syncing from Stripe, Shopify, HubSpot, SQL, and Sheets",
-        "Clear executive dashboards for revenue, ops, and retention",
-        "Simple sales & demand forecasting models",
-        "Role-based permissions and clean data validation"
-      ],
-      "imageAlt": "Simple charts and clean reporting rows for data analytics",
-      "timeline": "3–6 weeks",
-      "tagline": "Bring scattered spreadsheets and app numbers together into clear dashboards anyone on your team can read.",
-      "featured": false,
-      "startingPrice": "$3,200",
-      "category": "Data & Analytics",
+      "slug": "data-analytics-bi",
+      "quickAnswer": "Aven AI connects your sales, billing, CRM, and operations tools into one clean database and builds simple live dashboards so leaders can see trends clearly without manual spreadsheet work.",
       "faqs": [
         {
           "a": "Yes. We combine and validate your existing sheets into one consistent source of truth.",
           "q": "Can you clean up messy Excel sheets from multiple teams?"
         }
       ],
-      "slug": "data-analytics-bi"
+      "category": "Data & Analytics",
+      "order": 5,
+      "startingPrice": "$3,200",
+      "featured": false,
+      "status": "published",
+      "imageAlt": "Simple charts and clean reporting rows for data analytics",
+      "tagline": "Bring scattered spreadsheets and app numbers together into clear dashboards anyone on your team can read.",
+      "timeline": "3–6 weeks"
     },
     {
       "id": "svc-ui-ux-product-design",
-      "tagline": "Calm, modern layouts, easy-to-use mobile flows, and cohesive visual identity tailored to your customers.",
-      "quickAnswer": "Aven AI designs clear, uncluttered websites, mobile interfaces, and reusable component libraries tested for readability and ease of use on both small phones and large monitors.",
-      "title": "UI/UX Design & Brand Systems",
-      "startingPrice": "$2,000",
-      "deliverables": [
-        "Simple user journeys, wireframes, and interactive Figma mockups",
-        "Reusable CSS color and typography systems (light & dark themes)",
-        "Readable landing pages, checkout flows, and dashboards",
-        "Accessible contrast and clear mobile button sizing"
-      ],
       "order": 6,
-      "imageUrl": "/assets/img/covers/ui-ux-design.svg",
-      "timeline": "1–4 weeks",
-      "techStack": [
-        "Figma",
-        "CSS Design Tokens",
-        "WCAG Accessibility",
-        "Prototyping"
-      ],
-      "imageAlt": "Clean editorial grid swatches representing UI/UX design systems",
+      "category": "Design & Creative",
       "faqs": [
         {
           "a": "Yes, we deliver organized Figma screens alongside clean production CSS.",
           "q": "Do we get both Figma files and working CSS?"
         }
       ],
+      "techStack": [
+        "Figma",
+        "CSS Design Tokens",
+        "WCAG Accessibility",
+        "Prototyping"
+      ],
       "slug": "ui-ux-product-design",
-      "status": "published",
-      "featured": false,
+      "startingPrice": "$2,000",
+      "imageUrl": "/assets/img/covers/ui-ux-design.svg",
       "sectors": [
         "Software & B2B Companies",
         "Online Stores & Retail",
@@ -308,10 +296,29 @@
         "Real Estate & Property",
         "Media & Hospitality"
       ],
-      "category": "Design & Creative"
+      "deliverables": [
+        "Simple user journeys, wireframes, and interactive Figma mockups",
+        "Reusable CSS color and typography systems (light & dark themes)",
+        "Readable landing pages, checkout flows, and dashboards",
+        "Accessible contrast and clear mobile button sizing"
+      ],
+      "title": "UI/UX Design & Brand Systems",
+      "timeline": "1–4 weeks",
+      "tagline": "Calm, modern layouts, easy-to-use mobile flows, and cohesive visual identity tailored to your customers.",
+      "imageAlt": "Clean editorial grid swatches representing UI/UX design systems",
+      "status": "published",
+      "featured": false,
+      "quickAnswer": "Aven AI designs clear, uncluttered websites, mobile interfaces, and reusable component libraries tested for readability and ease of use on both small phones and large monitors."
     },
     {
       "id": "svc-digital-marketing-seo-geo",
+      "deliverables": [
+        "Technical SEO cleanup, fast mobile pages, and internal links",
+        "Structured Schema.org JSON-LD, sitemap.xml, and llms.txt setup",
+        "Clear location pages for local search visibility",
+        "Straightforward headlines and forms tested to convert visitors"
+      ],
+      "title": "SEO, AEO, GEO, LLMO & Conversion Growth",
       "techStack": [
         "Schema.org JSON-LD",
         "llms.txt",
@@ -319,8 +326,6 @@
         "Local GEO Pages",
         "CRO Testing"
       ],
-      "quickAnswer": "Aven AI structures your website for classic search engines (SEO), direct answer boxes (AEO), local city pages (GEO), AI citation files like llms.txt (LLMO), and higher visitor conversion (CRO).",
-      "order": 7,
       "imageUrl": "/assets/img/covers/growth-seo.svg",
       "sectors": [
         "Online Stores & Retail",
@@ -329,19 +334,8 @@
         "Real Estate & Property",
         "Legal & Public Sector"
       ],
-      "title": "SEO, AEO, GEO, LLMO & Conversion Growth",
-      "status": "published",
-      "deliverables": [
-        "Technical SEO cleanup, fast mobile pages, and internal links",
-        "Structured Schema.org JSON-LD, sitemap.xml, and llms.txt setup",
-        "Clear location pages for local search visibility",
-        "Straightforward headlines and forms tested to convert visitors"
-      ],
-      "imageAlt": "Steady upward growth chart for search and conversion services",
-      "tagline": "Help customers find you in Google Search, local maps, and AI assistants like ChatGPT, Gemini, and Perplexity.",
-      "timeline": "2–4 weeks + ongoing",
-      "featured": true,
-      "startingPrice": "$1,800",
+      "slug": "digital-marketing-seo-geo",
+      "quickAnswer": "Aven AI structures your website for classic search engines (SEO), direct answer boxes (AEO), local city pages (GEO), AI citation files like llms.txt (LLMO), and higher visitor conversion (CRO).",
       "faqs": [
         {
           "a": "SEO helps search engines index your pages, AEO formats clear answers for featured snippets, GEO helps local customers and AI summaries find you, and LLMO exposes clean Markdown files so AI tools understand your business accurately.",
@@ -349,39 +343,20 @@
         }
       ],
       "category": "Growth & Search Optimization",
-      "slug": "digital-marketing-seo-geo"
+      "order": 7,
+      "startingPrice": "$1,800",
+      "status": "published",
+      "featured": true,
+      "imageAlt": "Steady upward growth chart for search and conversion services",
+      "tagline": "Help customers find you in Google Search, local maps, and AI assistants like ChatGPT, Gemini, and Perplexity.",
+      "timeline": "2–4 weeks + ongoing"
     },
     {
       "id": "svc-cybersecurity-compliance",
-      "title": "Security Reviews & Compliance Readiness",
-      "order": 8,
-      "imageUrl": "/assets/img/covers/cybersecurity.svg",
-      "deliverables": [
-        "Full website, API, and AI prompt-injection security review",
-        "Locking down API keys, login flows, and Firebase security rules",
-        "Practical GDPR, HIPAA, and SOC 2 technical checklists",
-        "Clear remediation fixes and verification re-testing"
-      ],
-      "status": "published",
       "tagline": "Practical security checks for your website, APIs, database rules, and AI tools before bad actors find gaps.",
-      "quickAnswer": "Aven AI tests web apps, APIs, database permissions, and AI chatbots for common vulnerabilities while helping teams prepare clean technical controls for GDPR, HIPAA, and SOC 2.",
-      "slug": "cybersecurity-compliance",
-      "faqs": [
-        {
-          "a": "Yes. We test access rules, API key isolation, and prompt boundaries before launch.",
-          "q": "Can you check if our AI chatbot or database leaks sensitive data?"
-        }
-      ],
-      "imageAlt": "Minimalist shield illustration for Aven AI security and compliance",
-      "sectors": [
-        "Finance & Banking",
-        "Healthcare & Clinics",
-        "Legal & Public Sector",
-        "Software & B2B Companies",
-        "Energy & Transport"
-      ],
       "timeline": "1–3 weeks",
-      "category": "Security & Compliance",
+      "title": "Security Reviews & Compliance Readiness",
+      "imageAlt": "Minimalist shield illustration for Aven AI security and compliance",
       "techStack": [
         "OWASP Checks",
         "Firebase Security Rules",
@@ -389,245 +364,276 @@
         "Cloudflare WAF",
         "Secret Proxies"
       ],
+      "deliverables": [
+        "Full website, API, and AI prompt-injection security review",
+        "Locking down API keys, login flows, and Firebase security rules",
+        "Practical GDPR, HIPAA, and SOC 2 technical checklists",
+        "Clear remediation fixes and verification re-testing"
+      ],
       "featured": false,
-      "startingPrice": "$2,400"
+      "order": 8,
+      "category": "Security & Compliance",
+      "slug": "cybersecurity-compliance",
+      "quickAnswer": "Aven AI tests web apps, APIs, database permissions, and AI chatbots for common vulnerabilities while helping teams prepare clean technical controls for GDPR, HIPAA, and SOC 2.",
+      "startingPrice": "$2,400",
+      "status": "published",
+      "imageUrl": "/assets/img/covers/cybersecurity.svg",
+      "faqs": [
+        {
+          "a": "Yes. We test access rules, API key isolation, and prompt boundaries before launch.",
+          "q": "Can you check if our AI chatbot or database leaks sensitive data?"
+        }
+      ],
+      "sectors": [
+        "Finance & Banking",
+        "Healthcare & Clinics",
+        "Legal & Public Sector",
+        "Software & B2B Companies",
+        "Energy & Transport"
+      ]
     }
   ],
   "explore_items": [
     {
       "id": "exp-experiment-1",
-      "publishedAt": "2026-12-02",
-      "slug": "nemotron-process-mapper",
-      "featured": true,
-      "author": "Aven AI Lab",
+      "metrics": "Interactive Prototype",
       "quickAnswer": "Use the Ask AI button on the bottom-right corner to test how Nemotron 550B outlines a practical project plan tailored to your industry.",
+      "imageUrl": "/assets/img/theme/udaan.webp",
+      "body": "## Try It Live\n\nOpen the **Ask AI** button in the bottom-right corner and paste a prompt like:\n\n> *\"Outline a simple 5-week plan to build a logistics tracking portal with AI status updates and strong local SEO.\"*\n\nOur assistant uses `nvidia/nemotron-3-ultra-550b-a55b` grounded on Aven AI's real delivery process.",
+      "status": "published",
+      "excerpt": "Try asking our floating chatbot to break your idea into clear stages, estimated timelines, and matching services.",
+      "slug": "nemotron-process-mapper",
       "tags": [
         "Experiment",
         "Nemotron 550B"
       ],
-      "readTime": "Live Tryout",
-      "externalUrl": "/pricing/",
       "imageAlt": "Aven AI R&D lab prototype illustration",
+      "externalUrl": "/pricing/",
       "type": "experiments",
-      "excerpt": "Try asking our floating chatbot to break your idea into clear stages, estimated timelines, and matching services.",
-      "metrics": "Interactive Prototype",
-      "status": "published",
-      "imageUrl": "/assets/img/theme/udaan.webp",
+      "author": "Aven AI Lab",
+      "publishedAt": "2026-12-02",
       "title": "Lab 01: Ask Nemotron 550B to Outline Your Project Plan",
-      "body": "## Try It Live\n\nOpen the **Ask AI** button in the bottom-right corner and paste a prompt like:\n\n> *\"Outline a simple 5-week plan to build a logistics tracking portal with AI status updates and strong local SEO.\"*\n\nOur assistant uses `nvidia/nemotron-3-ultra-550b-a55b` grounded on Aven AI's real delivery process."
+      "readTime": "Live Tryout",
+      "featured": true
     },
     {
       "id": "exp-news-1",
+      "title": "Aven AI Opens Unified Digital & Nemotron 550B Service Practice",
       "imageUrl": "/assets/img/theme/himalaya.webp",
-      "publishedAt": "2026-12-01",
+      "slug": "aven-ai-platform-2026",
+      "metrics": "10 Sectors • 8 Practices",
+      "author": "Aven AI Team",
+      "body": "## Why We Combined Our Teams\n\nMost businesses get slowed down when one agency builds the website, another handles SEO, and nobody knows how to add AI safely. Aven AI puts all of those skills on one small, senior team.\n\n### What This Means for Clients\n- **Clearer Communication:** One point of contact who understands your design, code, and search goals.\n- **Safe AI Integration:** Customer chatbots powered by NVIDIA Nemotron 550B with server-side key protection.\n- **Easy Updates:** Edit your own services, news, and images directly from Admin Studio.",
       "quickAnswer": "In December 2026, Aven AI brought its web engineering, AI automation, security, and search growth teams together into one clear delivery model.",
-      "externalUrl": "",
+      "excerpt": "Businesses can now work with one practical team for websites, apps, cloud setup, search growth, and helpful AI assistants.",
+      "publishedAt": "2026-12-01",
+      "readTime": "3 min read",
+      "featured": true,
+      "status": "published",
       "type": "news",
+      "imageAlt": "Aven AI unified digital practice announcement",
+      "externalUrl": "",
       "tags": [
         "Company News",
         "Nemotron 550B",
         "Services"
-      ],
-      "metrics": "10 Sectors • 8 Practices",
-      "status": "published",
-      "slug": "aven-ai-platform-2026",
-      "excerpt": "Businesses can now work with one practical team for websites, apps, cloud setup, search growth, and helpful AI assistants.",
-      "readTime": "3 min read",
-      "body": "## Why We Combined Our Teams\n\nMost businesses get slowed down when one agency builds the website, another handles SEO, and nobody knows how to add AI safely. Aven AI puts all of those skills on one small, senior team.\n\n### What This Means for Clients\n- **Clearer Communication:** One point of contact who understands your design, code, and search goals.\n- **Safe AI Integration:** Customer chatbots powered by NVIDIA Nemotron 550B with server-side key protection.\n- **Easy Updates:** Edit your own services, news, and images directly from Admin Studio.",
-      "title": "Aven AI Opens Unified Digital & Nemotron 550B Service Practice",
-      "featured": true,
-      "imageAlt": "Aven AI unified digital practice announcement",
-      "author": "Aven AI Team"
+      ]
     },
     {
       "id": "exp-experiment-2",
-      "type": "experiments",
+      "metrics": "Zero Server Cost",
+      "quickAnswer": "This site itself demonstrates our no-server architecture: static HTML for speed, Cloud Firestore for instant live edits, and GitHub API publishing from the browser.",
+      "imageUrl": "/assets/img/covers/ui-ux-design.svg",
       "status": "published",
-      "title": "Lab 02: Updating a Static Website Without a Backend Server",
+      "body": "## Built Without Heavy Infrastructure\n\nInstead of paying for complex CMS servers, `/admin/` saves new services, news, and image URLs straight to Cloud Firestore and optionally commits static HTML + `sitemap.xml` directly to GitHub.",
+      "excerpt": "How our own Admin Studio combines Firebase Firestore live updates with direct GitHub repository commits.",
+      "slug": "zero-build-cms-schema-lab",
       "tags": [
         "Experiment",
         "Firebase",
         "GitHub API"
       ],
-      "slug": "zero-build-cms-schema-lab",
-      "imageUrl": "/assets/img/covers/ui-ux-design.svg",
-      "excerpt": "How our own Admin Studio combines Firebase Firestore live updates with direct GitHub repository commits.",
       "imageAlt": "Zero-build admin studio experiment",
-      "author": "Aven AI Lab",
-      "body": "## Built Without Heavy Infrastructure\n\nInstead of paying for complex CMS servers, `/admin/` saves new services, news, and image URLs straight to Cloud Firestore and optionally commits static HTML + `sitemap.xml` directly to GitHub.",
-      "metrics": "Zero Server Cost",
-      "featured": false,
       "externalUrl": "/admin/",
-      "readTime": "4 min read",
+      "type": "experiments",
+      "author": "Aven AI Lab",
       "publishedAt": "2026-11-29",
-      "quickAnswer": "This site itself demonstrates our no-server architecture: static HTML for speed, Cloud Firestore for instant live edits, and GitHub API publishing from the browser."
+      "featured": false,
+      "readTime": "4 min read",
+      "title": "Lab 02: Updating a Static Website Without a Backend Server"
     },
     {
       "id": "exp-content-1",
-      "featured": true,
-      "readTime": "6 min read",
       "excerpt": "How to write and structure your website so both human customers and AI search tools understand what you offer.",
-      "author": "Maya Lin, Search Lead",
+      "slug": "aeo-geo-llmo-playbook",
+      "status": "published",
+      "body": "## Writing for People First—and Machines Second\n\nYou do not need robotic keyword stuffing to rank in 2026. Search engines and AI assistants reward clear answers to real customer questions.\n\n### Practical Checklist\n- **Clear Page Titles & Headings:** Say plainly what the service is and who it helps.\n- **Short Summary Boxes:** Put a 2-sentence answer near the top of service and pricing pages.\n- **Clean Machine Files:** Keep `sitemap.xml`, `robots.txt`, and `llms.txt` up to date whenever you publish.",
+      "imageUrl": "/assets/img/theme/twilight.webp",
+      "quickAnswer": "To rank well in both Google and AI search tools, write in clear plain language, include short answer summaries near the top of key pages, add valid Schema.org JSON-LD, and publish a clean llms.txt file.",
       "metrics": "Practical Checklist",
+      "readTime": "6 min read",
+      "featured": true,
       "title": "A Plain-English Guide to SEO, AEO, GEO & AI Search in 2026",
+      "publishedAt": "2026-11-28",
+      "author": "Maya Lin, Search Lead",
       "type": "content",
+      "externalUrl": "",
+      "imageAlt": "Growth and search playbook diagram",
       "tags": [
         "SEO",
         "AEO",
         "GEO",
         "Guide"
-      ],
-      "externalUrl": "",
-      "slug": "aeo-geo-llmo-playbook",
-      "imageAlt": "Growth and search playbook diagram",
-      "quickAnswer": "To rank well in both Google and AI search tools, write in clear plain language, include short answer summaries near the top of key pages, add valid Schema.org JSON-LD, and publish a clean llms.txt file.",
-      "publishedAt": "2026-11-28",
-      "status": "published",
-      "imageUrl": "/assets/img/theme/twilight.webp",
-      "body": "## Writing for People First—and Machines Second\n\nYou do not need robotic keyword stuffing to rank in 2026. Search engines and AI assistants reward clear answers to real customer questions.\n\n### Practical Checklist\n- **Clear Page Titles & Headings:** Say plainly what the service is and who it helps.\n- **Short Summary Boxes:** Put a 2-sentence answer near the top of service and pricing pages.\n- **Clean Machine Files:** Keep `sitemap.xml`, `robots.txt`, and `llms.txt` up to date whenever you publish."
+      ]
     },
     {
       "id": "exp-research-1",
-      "imageUrl": "/assets/img/covers/data-analytics.svg",
-      "body": "## What We Tested\n\nVisitors ask specific questions: how long a project takes, roughly what it costs, and which page explains it. Generic chatbots often guess when they lack exact facts.\n\n### Results\n1. **Catalog Grounding:** Including compact structured service and FAQ data dropped factual errors to 1.2%.\n2. **Direct Page Links:** Suggesting real site routes (`/pricing/`, `/contact/`) helped 34% more visitors reach the right form quickly.",
-      "status": "published",
       "metrics": "98.8% Grounded Accuracy",
-      "readTime": "7 min read",
-      "featured": true,
+      "status": "published",
+      "publishedAt": "2026-11-25",
+      "body": "## What We Tested\n\nVisitors ask specific questions: how long a project takes, roughly what it costs, and which page explains it. Generic chatbots often guess when they lack exact facts.\n\n### Results\n1. **Catalog Grounding:** Including compact structured service and FAQ data dropped factual errors to 1.2%.\n2. **Direct Page Links:** Suggesting real site routes (`/pricing/`, `/contact/`) helped 34% more visitors reach the right form quickly.",
+      "excerpt": "Comparing ungrounded general prompts against live catalog grounding using NVIDIA Nemotron 550B across 400 sample buyer questions.",
+      "imageUrl": "/assets/img/covers/data-analytics.svg",
+      "slug": "enterprise-agent-reliability-2026",
+      "title": "How Catalog Grounding Keeps Website Chatbots Accurate",
+      "externalUrl": "",
       "tags": [
         "Research",
         "Nemotron 550B",
         "Chatbots"
       ],
-      "excerpt": "Comparing ungrounded general prompts against live catalog grounding using NVIDIA Nemotron 550B across 400 sample buyer questions.",
-      "slug": "enterprise-agent-reliability-2026",
       "imageAlt": "Research chart on chatbot grounding accuracy",
-      "title": "How Catalog Grounding Keeps Website Chatbots Accurate",
       "author": "Aven AI Research Notes",
-      "externalUrl": "",
       "type": "research",
-      "publishedAt": "2026-11-25",
+      "readTime": "7 min read",
+      "featured": true,
       "quickAnswer": "Giving Nemotron 550B structured website facts—services, timelines, pricing ranges, and real page links—cut inaccurate guesses from 18.4% down to 1.2% across 400 test questions."
     },
     {
       "id": "exp-project-1",
-      "body": "## The Problem\n\nNew clients waited over a week for manual compliance answers, and the marketing site loaded slowly on mobile.\n\n## What We Built\n- Fast mobile-first web portal with clear pricing and sector guides.\n- Cited internal policy assistant to speed up KYC reviews.\n- Structured regional service pages for US and UK compliance.\n\n## Outcome\n- **64% faster** client onboarding\n- **3.1× more** qualified demo bookings",
-      "author": "Case Study • Finance",
-      "externalUrl": "",
-      "imageUrl": "/assets/img/theme/teamverse.webp",
-      "quickAnswer": "Aven AI rebuilt a FinTech company's public site and added a source-cited compliance assistant, cutting onboarding from 11 days to under 4 days and lifting qualified demos 3.1×.",
-      "publishedAt": "2026-11-20",
-      "type": "projects",
-      "status": "published",
-      "imageAlt": "FinTech onboarding web portal case study",
-      "excerpt": "Cut institutional client onboarding time by 64% and tripled qualified demo requests with a faster website and cited Q&A assistant.",
-      "metrics": "64% Faster Onboarding",
-      "featured": true,
       "title": "Client Onboarding Portal & Policy Assistant for a FinTech Platform",
-      "slug": "fintech-rag-automation",
+      "type": "projects",
+      "externalUrl": "",
+      "author": "Case Study • Finance",
+      "imageUrl": "/assets/img/theme/teamverse.webp",
       "tags": [
         "FinTech",
         "Web Portal",
         "AI Assistant"
       ],
-      "readTime": "4 min read"
+      "publishedAt": "2026-11-20",
+      "imageAlt": "FinTech onboarding web portal case study",
+      "slug": "fintech-rag-automation",
+      "metrics": "64% Faster Onboarding",
+      "status": "published",
+      "body": "## The Problem\n\nNew clients waited over a week for manual compliance answers, and the marketing site loaded slowly on mobile.\n\n## What We Built\n- Fast mobile-first web portal with clear pricing and sector guides.\n- Cited internal policy assistant to speed up KYC reviews.\n- Structured regional service pages for US and UK compliance.\n\n## Outcome\n- **64% faster** client onboarding\n- **3.1× more** qualified demo bookings",
+      "quickAnswer": "Aven AI rebuilt a FinTech company's public site and added a source-cited compliance assistant, cutting onboarding from 11 days to under 4 days and lifting qualified demos 3.1×.",
+      "excerpt": "Cut institutional client onboarding time by 64% and tripled qualified demo requests with a faster website and cited Q&A assistant.",
+      "readTime": "4 min read",
+      "featured": true
     },
     {
       "id": "exp-news-2",
+      "author": "Web Engineering Group",
       "featured": false,
-      "status": "published",
       "readTime": "4 min read",
-      "title": "Why We Test Every Website on Real Phones Before Anything Else",
-      "externalUrl": "",
       "publishedAt": "2026-11-18",
-      "quickAnswer": "Aven AI designs for small phone screens first and keeps page layouts lightweight so visitors never wait on slow scripts or hit broken horizontal scrolling.",
-      "body": "## Mobile Comes First, Not as an Afterthought\n\nOver half of business buyers check a company's website on a phone first. If buttons wrap awkwardly or external scripts block the menu, visitors leave.\n\n### What We Check on Every Build\n1. Instant header and menu loading without waiting on third-party scripts.\n2. Clean image sizing so pages never jump around while scrolling.\n3. Comfortable tap targets and readable contrast in both light and dark modes.",
-      "imageAlt": "Mobile-first web engineering standards at Aven AI",
       "tags": [
         "Mobile Design",
         "Speed",
         "Quality"
       ],
-      "author": "Web Engineering Group",
-      "imageUrl": "/assets/img/covers/web-engineering.svg",
-      "slug": "zero-cls-mobile-first-standard",
-      "excerpt": "Most visitors arrive on mobile data—so fast page load, readable text, and clean taps come first in every Aven AI build.",
+      "imageAlt": "Mobile-first web engineering standards at Aven AI",
+      "externalUrl": "",
+      "title": "Why We Test Every Website on Real Phones Before Anything Else",
+      "type": "news",
       "metrics": "Fast Mobile Paint",
-      "type": "news"
+      "imageUrl": "/assets/img/covers/web-engineering.svg",
+      "status": "published",
+      "excerpt": "Most visitors arrive on mobile data—so fast page load, readable text, and clean taps come first in every Aven AI build.",
+      "slug": "zero-cls-mobile-first-standard",
+      "quickAnswer": "Aven AI designs for small phone screens first and keeps page layouts lightweight so visitors never wait on slow scripts or hit broken horizontal scrolling.",
+      "body": "## Mobile Comes First, Not as an Afterthought\n\nOver half of business buyers check a company's website on a phone first. If buttons wrap awkwardly or external scripts block the menu, visitors leave.\n\n### What We Check on Every Build\n1. Instant header and menu loading without waiting on third-party scripts.\n2. Clean image sizing so pages never jump around while scrolling.\n3. Comfortable tap targets and readable contrast in both light and dark modes."
     },
     {
       "id": "exp-content-2",
-      "imageAlt": "Sector technology architecture guide",
-      "body": "## Keep Technology Proportional to the Problem\n\nNot every company needs expensive servers. A clean static website paired with Firebase Firestore and a tiny edge proxy handles thousands of daily visitors at almost zero hosting cost.\n\n### By Industry\n- **Clinics & Healthcare:** Keep patient data strictly behind authenticated systems; never put medical info in public chat widgets.\n- **Finance & SaaS:** Use strict role permissions and clear audit trails.\n- **Retail & Services:** Focus on fast mobile loading, clear pricing, and effortless inquiry forms.",
-      "status": "published",
-      "readTime": "5 min read",
-      "featured": false,
-      "externalUrl": "",
-      "quickAnswer": "Choose tools based on privacy rules and team maintenance needs—keep static pages fast on edge hosting, lock database rules with proper sign-in, and isolate AI keys server-side.",
-      "type": "content",
-      "title": "Picking the Right Tech Stack for Healthcare, Finance, and Retail",
-      "publishedAt": "2026-11-12",
-      "imageUrl": "/assets/img/covers/cloud-devops.svg",
       "tags": [
         "Architecture",
         "Healthcare",
         "Finance"
       ],
+      "imageAlt": "Sector technology architecture guide",
+      "publishedAt": "2026-11-12",
       "metrics": "10 Sector Notes",
-      "slug": "choosing-digital-architecture-by-sector",
+      "status": "published",
+      "externalUrl": "",
+      "type": "content",
+      "excerpt": "Simple rules for matching hosting, database rules, and AI boundaries to your industry's real privacy needs.",
+      "readTime": "5 min read",
+      "featured": false,
+      "title": "Picking the Right Tech Stack for Healthcare, Finance, and Retail",
+      "quickAnswer": "Choose tools based on privacy rules and team maintenance needs—keep static pages fast on edge hosting, lock database rules with proper sign-in, and isolate AI keys server-side.",
+      "imageUrl": "/assets/img/covers/cloud-devops.svg",
+      "body": "## Keep Technology Proportional to the Problem\n\nNot every company needs expensive servers. A clean static website paired with Firebase Firestore and a tiny edge proxy handles thousands of daily visitors at almost zero hosting cost.\n\n### By Industry\n- **Clinics & Healthcare:** Keep patient data strictly behind authenticated systems; never put medical info in public chat widgets.\n- **Finance & SaaS:** Use strict role permissions and clear audit trails.\n- **Retail & Services:** Focus on fast mobile loading, clear pricing, and effortless inquiry forms.",
       "author": "Aven AI Architecture Team",
-      "excerpt": "Simple rules for matching hosting, database rules, and AI boundaries to your industry's real privacy needs."
+      "slug": "choosing-digital-architecture-by-sector"
     },
     {
       "id": "exp-project-2",
+      "imageUrl": "/assets/img/theme/kathmandu.webp",
+      "quickAnswer": "Aven AI unified 18 medical clinics onto one simple mobile booking flow with clear local SEO pages, increasing online bookings 148% while lowering front-desk call load by 41%.",
       "slug": "healthcare-patient-triage-platform",
+      "author": "Case Study • Healthcare",
+      "body": "## The Problem\n\nPatients struggled with tiny mobile forms and outdated clinic pages across 18 locations.\n\n## What We Built\n- Clean, accessible mobile appointment flow.\n- Individual clinic location pages with clear hours and insurance info.\n- Automated booking confirmations and FAQs.\n\n## Outcome\n- **+148% online appointments**\n- **-41% repetitive front-desk phone calls**",
+      "title": "Online Booking & Local Clinic Pages for 18 Regional Health Clinics",
+      "externalUrl": "",
+      "metrics": "+148% Online Bookings",
       "tags": [
         "Healthcare",
         "Locations",
         "Mobile UX"
       ],
-      "imageUrl": "/assets/img/theme/kathmandu.webp",
-      "status": "published",
-      "quickAnswer": "Aven AI unified 18 medical clinics onto one simple mobile booking flow with clear local SEO pages, increasing online bookings 148% while lowering front-desk call load by 41%.",
-      "publishedAt": "2026-11-08",
-      "type": "projects",
-      "externalUrl": "",
-      "author": "Case Study • Healthcare",
-      "featured": true,
       "readTime": "4 min read",
+      "featured": true,
+      "publishedAt": "2026-11-08",
+      "status": "published",
+      "imageAlt": "Healthcare mobile booking system case study",
       "excerpt": "Gave patients one clean mobile booking experience and dedicated local clinic pages, lifting online appointments by 148%.",
-      "title": "Online Booking & Local Clinic Pages for 18 Regional Health Clinics",
-      "metrics": "+148% Online Bookings",
-      "body": "## The Problem\n\nPatients struggled with tiny mobile forms and outdated clinic pages across 18 locations.\n\n## What We Built\n- Clean, accessible mobile appointment flow.\n- Individual clinic location pages with clear hours and insurance info.\n- Automated booking confirmations and FAQs.\n\n## Outcome\n- **+148% online appointments**\n- **-41% repetitive front-desk phone calls**",
-      "imageAlt": "Healthcare mobile booking system case study"
+      "type": "projects"
     },
     {
       "id": "exp-research-2",
-      "imageUrl": "/assets/img/covers/growth-seo.svg",
+      "featured": false,
+      "readTime": "5 min read",
+      "quickAnswer": "Service sites with clear plain-English pricing, structured FAQs, and `/llms.txt` files were cited 2.6× more accurately in AI search answers after 60 days.",
+      "slug": "llms-txt-citation-lift-study",
+      "imageAlt": "Study chart showing higher search citation rates",
+      "body": "## Key Observations\n\nTwenty-four businesses updated their sites with straightforward service descriptions, clear FAQ pages, Schema.org metadata, and `/llms.txt` summaries.\n\n### Findings\n- Plain answers with clear starting prices beat vague marketing slogans by 3× in accurate AI summaries.\n- Dedicated regional pages helped local buyers discover nearby teams.",
       "status": "published",
+      "excerpt": "A 60-day study tracking 24 service sites before and after adding plain-English summaries and machine-readable site indexes.",
       "title": "Do Clean llms.txt & Schema Files Help AI Search Tools Cite Small Businesses?",
-      "type": "research",
+      "imageUrl": "/assets/img/covers/growth-seo.svg",
       "tags": [
         "Research",
         "llms.txt",
         "Search"
       ],
-      "excerpt": "A 60-day study tracking 24 service sites before and after adding plain-English summaries and machine-readable site indexes.",
-      "slug": "llms-txt-citation-lift-study",
+      "externalUrl": "",
+      "type": "research",
       "metrics": "2.6× Accurate Citations",
-      "featured": false,
       "author": "Aven AI Search Research",
-      "body": "## Key Observations\n\nTwenty-four businesses updated their sites with straightforward service descriptions, clear FAQ pages, Schema.org metadata, and `/llms.txt` summaries.\n\n### Findings\n- Plain answers with clear starting prices beat vague marketing slogans by 3× in accurate AI summaries.\n- Dedicated regional pages helped local buyers discover nearby teams.",
-      "readTime": "5 min read",
-      "publishedAt": "2026-11-04",
-      "quickAnswer": "Service sites with clear plain-English pricing, structured FAQs, and `/llms.txt` files were cited 2.6× more accurately in AI search answers after 60 days.",
-      "imageAlt": "Study chart showing higher search citation rates",
-      "externalUrl": ""
+      "publishedAt": "2026-11-04"
     }
   ],
   "pricing_tiers": [
     {
       "id": "price-starter",
+      "cadence": "Fixed Sprint (2–3 Weeks)",
+      "ctaLabel": "Start a Sprint",
+      "price": "$1,800 – $3,500",
+      "highlighted": false,
+      "name": "Starter Sprint",
+      "badge": "Best for Quick Launch",
       "order": 1,
       "features": [
         "Mobile-first multi-page website",
@@ -636,24 +642,18 @@
         "Grounded AI chatbot setup",
         "2 weeks post-launch support"
       ],
-      "price": "$1,800 – $3,500",
-      "cadence": "Fixed Sprint (2–3 Weeks)",
-      "ctaLabel": "Start a Sprint",
-      "badge": "Best for Quick Launch",
-      "description": "Great for businesses needing a clean multi-page website, strong search foundation, Admin CMS, or focused AI chatbot.",
-      "highlighted": false,
-      "name": "Starter Sprint"
+      "description": "Great for businesses needing a clean multi-page website, strong search foundation, Admin CMS, or focused AI chatbot."
     },
     {
       "id": "price-growth",
       "price": "$4,500 – $9,500",
-      "name": "Growth Build",
-      "order": 2,
       "ctaLabel": "Plan a Growth Build",
+      "order": 2,
       "badge": "Most Popular",
       "description": "Built for growing teams needing custom web/mobile software, AI workflow automation, analytics, and multi-city search growth.",
-      "highlighted": true,
       "cadence": "Project or Monthly Plan",
+      "highlighted": true,
+      "name": "Growth Build",
       "features": [
         "Custom software + CRM / payment integrations",
         "Private document AI (RAG) & automated tasks",
@@ -664,71 +664,72 @@
     },
     {
       "id": "price-enterprise",
-      "cadence": "Monthly Retainer",
       "order": 3,
-      "ctaLabel": "Book Team Briefing",
-      "description": "A dedicated engineering, AI, cloud, design, and security team working alongside your leadership on ongoing products.",
-      "highlighted": false,
-      "price": "From $12,000 / mo",
-      "name": "Dedicated Pod",
       "badge": "Full Team",
+      "name": "Dedicated Pod",
+      "ctaLabel": "Book Team Briefing",
+      "price": "From $12,000 / mo",
+      "cadence": "Monthly Retainer",
       "features": [
         "Dedicated full-stack, AI, cloud & UX specialists",
         "SOC 2, HIPAA & GDPR readiness controls",
         "Custom AI model evaluation & safety testing",
         "24/7 monitoring & uptime SLA",
         "Quarterly roadmap planning"
-      ]
+      ],
+      "highlighted": false,
+      "description": "A dedicated engineering, AI, cloud, design, and security team working alongside your leadership on ongoing products."
     },
     {
       "id": "price-advisory",
-      "ctaLabel": "Book 5-Day Audit",
-      "badge": "Low-Risk Start",
-      "highlighted": false,
-      "description": "Get a plain-English review of your current site, mobile speed, SEO, and AI opportunities—credited 100% if you build with us.",
-      "order": 4,
       "cadence": "One-Time Review",
+      "order": 4,
+      "badge": "Low-Risk Start",
+      "ctaLabel": "Book 5-Day Audit",
+      "name": "5-Day Audit & Plan",
+      "price": "$950",
       "features": [
         "Full mobile speed, UX & search audit",
         "Practical AI automation cost/ROI estimate",
         "Step-by-step roadmap with fixed pricing",
         "Credited in full toward any project within 30 days"
       ],
-      "price": "$950",
-      "name": "5-Day Audit & Plan"
+      "description": "Get a plain-English review of your current site, mobile speed, SEO, and AI opportunities—credited 100% if you build with us.",
+      "highlighted": false
     }
   ],
   "locations": [
     {
       "id": "loc-kathmandu-valley",
-      "order": 1,
-      "timezone": "NPT (UTC+5:45)",
-      "slug": "kathmandu-valley",
-      "imageAlt": "Kathmandu Valley Aven AI leading service hub",
+      "imageUrl": "/assets/img/theme/kathmandu.webp",
+      "region": "Bagmati Province, Nepal",
+      "name": "Kathmandu Valley (Leading Hub: Kathmandu, Lalitpur & Bhaktapur)",
       "compliance": [
         "In-Person & Remote",
         "eSewa / Khalti / ConnectIPS",
         "Local Kathmandu SEO"
       ],
+      "timezone": "NPT (UTC+5:45)",
+      "order": 1,
+      "headline": "Digital Services, Custom Software & Practical AI in Kathmandu",
       "topSectors": [
         "Software & B2B Companies",
         "Online Stores & Retail",
         "Healthcare & Clinics",
         "Schools & EdTech"
       ],
+      "slug": "kathmandu-valley",
       "status": "published",
-      "region": "Bagmati Province, Nepal",
-      "imageUrl": "/assets/img/theme/kathmandu.webp",
-      "name": "Kathmandu Valley (Leading Hub: Kathmandu, Lalitpur & Bhaktapur)",
-      "headline": "Digital Services, Custom Software & Practical AI in Kathmandu",
+      "imageAlt": "Kathmandu Valley Aven AI leading service hub",
       "summary": "Our primary headquarters serving Kathmandu, Lalitpur (Patan), and Bhaktapur with in-person consultations, custom web & mobile engineering, eSewa/Khalti/ConnectIPS integrations, and local search growth."
     },
     {
       "id": "loc-pokhara-gandaki",
-      "region": "Gandaki Province, Nepal",
-      "name": "Pokhara & Gandaki Province",
-      "status": "published",
-      "imageAlt": "Pokhara and Gandaki digital service area",
+      "compliance": [
+        "Online Booking Ready",
+        "Bilingual EN / NP",
+        "Local Maps & GEO"
+      ],
       "timezone": "NPT (UTC+5:45)",
       "topSectors": [
         "Media & Hospitality",
@@ -736,70 +737,64 @@
         "Healthcare & Clinics"
       ],
       "headline": "Tourism, Hospitality & Digital Growth Platforms in Pokhara",
-      "slug": "pokhara-gandaki",
-      "compliance": [
-        "Online Booking Ready",
-        "Bilingual EN / NP",
-        "Local Maps & GEO"
-      ],
-      "summary": "Helping hotels, travel agencies, clinics, and local businesses in Pokhara and Gandaki launch fast mobile booking websites, local map visibility, and AI customer assistants.",
       "imageUrl": "/assets/img/theme/himalaya.webp",
-      "order": 2
+      "summary": "Helping hotels, travel agencies, clinics, and local businesses in Pokhara and Gandaki launch fast mobile booking websites, local map visibility, and AI customer assistants.",
+      "name": "Pokhara & Gandaki Province",
+      "imageAlt": "Pokhara and Gandaki digital service area",
+      "region": "Gandaki Province, Nepal",
+      "order": 2,
+      "slug": "pokhara-gandaki",
+      "status": "published"
     },
     {
       "id": "loc-biratnagar-eastern-nepal",
-      "status": "published",
-      "headline": "Business Software, Automation & Web Systems for Koshi Province",
-      "region": "Koshi Province, Nepal",
-      "slug": "biratnagar-eastern-nepal",
+      "order": 3,
       "imageUrl": "/assets/img/theme/udaan.webp",
-      "summary": "Serving trading firms, factories, colleges, and healthcare centers across Biratnagar, Itahari, Dharan, and Jhapa with reliable portals and reporting dashboards.",
+      "name": "Biratnagar, Dharan & Eastern Nepal",
+      "slug": "biratnagar-eastern-nepal",
+      "headline": "Business Software, Automation & Web Systems for Koshi Province",
+      "timezone": "NPT (UTC+5:45)",
+      "region": "Koshi Province, Nepal",
+      "imageAlt": "Biratnagar and Eastern Nepal digital service coverage",
+      "status": "published",
       "compliance": [
         "ERP & Inventory Ready",
         "Fast Mobile Web",
         "Cloud Backups"
       ],
-      "order": 3,
+      "summary": "Serving trading firms, factories, colleges, and healthcare centers across Biratnagar, Itahari, Dharan, and Jhapa with reliable portals and reporting dashboards.",
       "topSectors": [
         "Factories & Logistics",
         "Schools & EdTech",
         "Online Stores & Retail"
-      ],
-      "imageAlt": "Biratnagar and Eastern Nepal digital service coverage",
-      "timezone": "NPT (UTC+5:45)",
-      "name": "Biratnagar, Dharan & Eastern Nepal"
+      ]
     },
     {
       "id": "loc-chitwan-butwal-lumbini",
-      "summary": "Supporting growing enterprises across Bharatpur, Butwal, Bhairahawa, Hetauda, and Birgunj with fast digital platforms and automated customer inquiry tools.",
-      "headline": "Websites, Clinic Booking & Business Portals Across Central & Western Nepal",
-      "imageUrl": "/assets/img/theme/udaan.webp",
-      "slug": "chitwan-butwal-lumbini",
+      "imageAlt": "Chitwan, Butwal and Lumbini digital service area",
       "compliance": [
         "Local Payment Ready",
         "Mobile-First UX",
         "Dedicated Support"
       ],
-      "order": 4,
       "topSectors": [
         "Healthcare & Clinics",
         "Factories & Logistics",
         "Real Estate & Property"
       ],
-      "imageAlt": "Chitwan, Butwal and Lumbini digital service area",
-      "timezone": "NPT (UTC+5:45)",
-      "status": "published",
+      "summary": "Supporting growing enterprises across Bharatpur, Butwal, Bhairahawa, Hetauda, and Birgunj with fast digital platforms and automated customer inquiry tools.",
       "name": "Chitwan, Butwal & Lumbini Corridor",
-      "region": "Bagmati / Lumbini / Madhesh, Nepal"
+      "order": 4,
+      "headline": "Websites, Clinic Booking & Business Portals Across Central & Western Nepal",
+      "timezone": "NPT (UTC+5:45)",
+      "region": "Bagmati / Lumbini / Madhesh, Nepal",
+      "imageUrl": "/assets/img/theme/udaan.webp",
+      "slug": "chitwan-butwal-lumbini",
+      "status": "published"
     },
     {
       "id": "loc-nepal-nationwide",
-      "name": "All Over Nepal (All 7 Provinces)",
-      "imageUrl": "/assets/img/theme/udaan.webp",
-      "summary": "From Koshi and Madhesh to Bagmati, Gandaki, Lumbini, Karnali, and Sudurpashchim—including Nepalgunj, Surkhet, Janakpur, and Dhangadhi—we deliver reliable digital solutions across Nepal.",
       "region": "Nationwide Nepal",
-      "status": "published",
-      "headline": "Complete Digital Services Across Every Province in Nepal",
       "compliance": [
         "All 7 Provinces",
         "NPR & USD Billing",
@@ -810,184 +805,189 @@
         "Schools & EdTech",
         "Legal & Public Sector"
       ],
-      "timezone": "NPT (UTC+5:45)",
-      "slug": "nepal-nationwide",
       "imageAlt": "Nationwide Nepal digital delivery across 7 provinces",
+      "status": "published",
+      "summary": "From Koshi and Madhesh to Bagmati, Gandaki, Lumbini, Karnali, and Sudurpashchim—including Nepalgunj, Surkhet, Janakpur, and Dhangadhi—we deliver reliable digital solutions across Nepal.",
+      "imageUrl": "/assets/img/theme/udaan.webp",
+      "slug": "nepal-nationwide",
+      "timezone": "NPT (UTC+5:45)",
+      "headline": "Complete Digital Services Across Every Province in Nepal",
+      "name": "All Over Nepal (All 7 Provinces)",
       "order": 5
     },
     {
       "id": "loc-global-remote",
-      "order": 6,
-      "headline": "Remote Engineering & AI Services From Nepal to Clients Worldwide",
-      "summary": "Alongside our main operations across Nepal, we partner remotely with businesses in North America, Europe, the Middle East, and Asia-Pacific.",
-      "imageUrl": "/assets/img/theme/udaan.webp",
-      "name": "International Remote Delivery",
       "status": "published",
-      "compliance": [
-        "GDPR Aware",
-        "SOC 2 Practices",
-        "WCAG Accessible"
-      ],
+      "imageUrl": "/assets/img/theme/udaan.webp",
+      "headline": "Remote Engineering & AI Services From Nepal to Clients Worldwide",
+      "timezone": "Flexible Global Overlap",
+      "summary": "Alongside our main operations across Nepal, we partner remotely with businesses in North America, Europe, the Middle East, and Asia-Pacific.",
       "region": "Worldwide",
+      "slug": "global-remote",
+      "order": 6,
       "topSectors": [
         "Software & B2B Companies",
         "Online Stores & Retail",
         "Finance & Banking"
       ],
       "imageAlt": "International remote digital delivery",
-      "timezone": "Flexible Global Overlap",
-      "slug": "global-remote"
+      "compliance": [
+        "GDPR Aware",
+        "SOC 2 Practices",
+        "WCAG Accessible"
+      ],
+      "name": "International Remote Delivery"
     }
   ],
   "faqs": [
     {
       "id": "faq-1",
       "order": 1,
-      "question": "What digital services does Aven AI offer?",
       "category": "Services & Sectors",
+      "question": "What digital services does Aven AI offer?",
       "answer": "We cover websites and custom web software, mobile apps, AI chatbots and task automation, cloud hosting and DevOps, data dashboards, UI/UX design, search optimization (SEO, AEO, GEO, LLMO), and security reviews."
     },
     {
       "id": "faq-2",
-      "answer": "We work across almost every sector—including Healthcare, Finance, Online Retail, Software/SaaS, Education, Real Estate, Manufacturing & Logistics, Legal, Media, and Energy—adapting each build to your industry's rules.",
-      "question": "Which industries do you work with?",
       "category": "Services & Sectors",
-      "order": 2
+      "question": "Which industries do you work with?",
+      "order": 2,
+      "answer": "We work across almost every sector—including Healthcare, Finance, Online Retail, Software/SaaS, Education, Real Estate, Manufacturing & Logistics, Legal, Media, and Energy—adapting each build to your industry's rules."
     },
     {
       "id": "faq-3",
-      "category": "Process & Timelines",
+      "order": 3,
       "answer": "Every project follows five simple steps: (1) Talk & Review goals, (2) Plan & Design screens, (3) Build in weekly demos, (4) Test speed, security, and launch, and (5) Support & ongoing improvements.",
       "question": "How does Aven AI run a project from start to finish?",
-      "order": 3
+      "category": "Process & Timelines"
     },
     {
       "id": "faq-4",
-      "question": "How soon can we start and launch?",
-      "category": "Process & Timelines",
       "answer": "We usually start discovery within 2 business days. Smaller website or chatbot sprints launch in 2–3 weeks; larger custom apps typically launch in 4–10 weeks.",
+      "category": "Process & Timelines",
+      "question": "How soon can we start and launch?",
       "order": 4
     },
     {
       "id": "faq-5",
+      "answer": "Yes. Open the Admin Studio (/admin/) anytime to add, edit, or delete services, news, projects, FAQs, locations, pricing, and online image URLs. You can also draft entries using Nemotron 550B AI or push files straight to GitHub.",
       "category": "Admin & Updates",
       "order": 5,
-      "answer": "Yes. Open the Admin Studio (/admin/) anytime to add, edit, or delete services, news, projects, FAQs, locations, pricing, and online image URLs. You can also draft entries using Nemotron 550B AI or push files straight to GitHub.",
       "question": "Can we add or change services, news, research, and images without redesigning anything?"
     },
     {
       "id": "faq-6",
-      "question": "How do you help websites show up in both Google and AI tools?",
       "order": 6,
       "answer": "We keep HTML clean and mobile-fast, add valid Schema.org JSON-LD and sitemap.xml for search engines, write clear summary answers for featured snippets, and publish llms.txt so AI tools read accurate facts about your business.",
-      "category": "Search & AI"
+      "category": "Search & AI",
+      "question": "How do you help websites show up in both Google and AI tools?"
     },
     {
       "id": "faq-7",
-      "category": "Pricing & Ownership",
       "order": 7,
+      "answer": "Fixed sprints start at $1,800, or you can begin with a $950 5-day audit credited toward your build. Once paid, 100% of your code, content, and design files belong to you.",
       "question": "How does pricing work and who owns the code?",
-      "answer": "Fixed sprints start at $1,800, or you can begin with a $950 5-day audit credited toward your build. Once paid, 100% of your code, content, and design files belong to you."
+      "category": "Pricing & Ownership"
     },
     {
       "id": "faq-8",
-      "order": 8,
-      "category": "AI Chatbot",
       "answer": "The floating Ask AI button uses NVIDIA Nemotron 3 Ultra 550B connected to our live service catalog, FAQs, pricing, and delivery steps—giving visitors fast, helpful answers and direct links to the right page.",
-      "question": "How does the Aven AI website chatbot work?"
+      "category": "AI Chatbot",
+      "question": "How does the Aven AI website chatbot work?",
+      "order": 8
     },
     {
       "id": "faq-9",
       "answer": "Yes. Kathmandu Valley (Kathmandu, Lalitpur, and Bhaktapur) is our leading hub, and we actively deliver digital services across all 7 provinces of Nepal—including Pokhara, Biratnagar, Chitwan, Butwal, Birgunj, Nepalgunj, and Dhangadhi—alongside remote global clients.",
       "question": "Where is Aven AI based, and do you deliver outside Kathmandu across all of Nepal?",
-      "category": "Locations & Nepal Delivery",
-      "order": 9
+      "order": 9,
+      "category": "Locations & Nepal Delivery"
     }
   ],
   "reviews": [
     {
       "id": "rev-1",
-      "rating": 5,
-      "status": "published",
-      "quote": "Aven AI rebuilt our site and added a compliance Q&A assistant in five weeks. Client onboarding time dropped by 64%, and qualified demo requests tripled.",
-      "role": "VP of Operations",
-      "service": "AI Assistants & Workflow Automation",
       "outcome": "64% Faster Onboarding",
-      "sector": "Finance & Banking",
-      "createdAt": "2026-11-22",
-      "avatarUrl": "/assets/img/favicon.svg",
       "name": "Daniela Reyes",
-      "company": "LedgerPulse"
+      "status": "published",
+      "company": "LedgerPulse",
+      "createdAt": "2026-11-22",
+      "sector": "Finance & Banking",
+      "avatarUrl": "/assets/img/favicon.svg",
+      "quote": "Aven AI rebuilt our site and added a compliance Q&A assistant in five weeks. Client onboarding time dropped by 64%, and qualified demo requests tripled.",
+      "service": "AI Assistants & Workflow Automation",
+      "role": "VP of Operations",
+      "rating": 5
     },
     {
       "id": "rev-2",
-      "quote": "Putting all 18 clinics on one clean mobile booking page made an immediate difference. Online bookings grew 148% in one quarter.",
       "company": "CareBridge Clinics",
-      "role": "Digital Operations Lead",
       "rating": 5,
+      "role": "Digital Operations Lead",
+      "quote": "Putting all 18 clinics on one clean mobile booking page made an immediate difference. Online bookings grew 148% in one quarter.",
+      "sector": "Healthcare & Clinics",
+      "outcome": "+148% Online Bookings",
+      "avatarUrl": "/assets/img/favicon.svg",
       "createdAt": "2026-11-15",
       "service": "SEO, AEO, GEO, LLMO & Conversion Growth",
-      "outcome": "+148% Online Bookings",
-      "name": "Dr. Aravind Mehta",
       "status": "published",
-      "sector": "Healthcare & Clinics",
-      "avatarUrl": "/assets/img/favicon.svg"
+      "name": "Dr. Aravind Mehta"
     },
     {
       "id": "rev-3",
-      "status": "published",
-      "name": "Hannah Lindqvist",
-      "rating": 5,
       "sector": "Online Stores & Retail",
-      "quote": "Pages load quickly on mobile now, and our marketing team can publish new service pages and images from Admin Studio without waiting on developers.",
       "service": "Websites & Custom Web Software",
-      "outcome": "Fast Mobile UX",
-      "role": "Head of Growth",
       "avatarUrl": "/assets/img/favicon.svg",
+      "role": "Head of Growth",
       "createdAt": "2026-11-02",
-      "company": "NordicCart"
+      "rating": 5,
+      "name": "Hannah Lindqvist",
+      "status": "published",
+      "company": "NordicCart",
+      "outcome": "Fast Mobile UX",
+      "quote": "Pages load quickly on mobile now, and our marketing team can publish new service pages and images from Admin Studio without waiting on developers."
     },
     {
       "id": "rev-4",
-      "service": "Cloud Hosting, DevOps & Reliability",
       "outcome": "38% Lower Hosting Cost",
-      "avatarUrl": "/assets/img/favicon.svg",
+      "status": "published",
       "createdAt": "2026-10-21",
+      "avatarUrl": "/assets/img/favicon.svg",
       "name": "Marcus Vance",
       "company": "FreightGrid",
-      "sector": "Factories & Logistics",
-      "status": "published",
       "quote": "Aven AI moved our heavy legacy site onto clean edge hosting and reduced our monthly server bill by 38% with zero downtime.",
+      "sector": "Factories & Logistics",
       "role": "CTO",
+      "service": "Cloud Hosting, DevOps & Reliability",
       "rating": 5
     },
     {
       "id": "rev-5",
-      "rating": 5,
       "status": "published",
-      "quote": "Clean, calm design and simple mobile inquiry flows immediately improved trust with our buyers in Dubai and London.",
-      "role": "Managing Director",
-      "service": "UI/UX Design & Brand Systems",
-      "outcome": "2.4× Inquiry Rate",
-      "sector": "Real Estate & Property",
-      "avatarUrl": "/assets/img/favicon.svg",
-      "name": "Sophia Al-Mansoor",
       "createdAt": "2026-10-09",
-      "company": "Oasis Skyline"
+      "avatarUrl": "/assets/img/favicon.svg",
+      "service": "UI/UX Design & Brand Systems",
+      "role": "Managing Director",
+      "sector": "Real Estate & Property",
+      "name": "Sophia Al-Mansoor",
+      "outcome": "2.4× Inquiry Rate",
+      "rating": 5,
+      "company": "Oasis Skyline",
+      "quote": "Clean, calm design and simple mobile inquiry flows immediately improved trust with our buyers in Dubai and London."
     },
     {
       "id": "rev-6",
-      "quote": "Clear, thorough security checks on our APIs and AI chat rules helped us pass enterprise vendor reviews cleanly.",
-      "avatarUrl": "/assets/img/favicon.svg",
-      "company": "Veloce Software",
       "createdAt": "2026-09-27",
-      "role": "Engineering Director",
-      "rating": 5,
-      "status": "published",
       "outcome": "Audit Ready",
-      "service": "Security Reviews & Compliance Readiness",
       "name": "Kenji Takahashi",
-      "sector": "Software & B2B Companies"
+      "avatarUrl": "/assets/img/favicon.svg",
+      "status": "published",
+      "company": "Veloce Software",
+      "sector": "Software & B2B Companies",
+      "quote": "Clear, thorough security checks on our APIs and AI chat rules helped us pass enterprise vendor reviews cleanly.",
+      "role": "Engineering Director",
+      "service": "Security Reviews & Compliance Readiness",
+      "rating": 5
     }
   ]
 }

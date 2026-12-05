@@ -1,0 +1,53 @@
+{
+  "firestore": {
+    "rules": "firebase/firestore.rules"
+  },
+  "hosting": {
+    "public": ".",
+    "cleanUrls": true,
+    "trailingSlash": true,
+    "ignore": [
+      "firebase.json",
+      "firebase/**",
+      "nvidia_api_keys_and details.txt",
+      "github_tokens.txt",
+      "*tokens*.txt",
+      "*keys*.txt",
+      "dev-server.mjs",
+      "workers/**",
+      "scripts/**",
+      "**/.*",
+      "**/node_modules/**",
+      "README.md",
+      "USER_AND_ADMIN_GUIDE.md"
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(css|js|svg|png|jpg|jpeg|webp|woff2)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800, stale-while-revalidate=86400"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(html|xml|txt|json)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=300, must-revalidate"
+          },
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          }
+        ]
+      }
+    ]
+  }
+}
