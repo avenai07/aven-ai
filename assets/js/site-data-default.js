@@ -1,4 +1,37 @@
-// Loads the canonical starter catalog from /data/site-catalog.json with in-memory caching.
+// Loads the canonical starter catalog from data/site-catalog.json using dynamic site base resolution.
+export const SITE_BASE_PATH = (() => {
+  try {
+    const pathname = new URL('../../', import.meta.url).pathname;
+    return pathname.endsWith('/') ? pathname : `${pathname}/`;
+  } catch {
+    return '/';
+  }
+})();
+
+export function siteUrl(path = '/') {
+  const raw = String(path ?? '');
+  if (!raw || /^(?:https?:|mailto:|tel:|data:|blob:|#)/i.test(raw)) return raw;
+  if (raw === '/') return SITE_BASE_PATH;
+  if (!raw.startsWith('/')) {
+    return `${SITE_BASE_PATH}${raw.replace(/^\.\//, '')}`;
+  }
+  if (SITE_BASE_PATH !== '/' && (raw === SITE_BASE_PATH.slice(0, -1) || raw.startsWith(SITE_BASE_PATH))) {
+    return raw;
+  }
+  return `${SITE_BASE_PATH}${raw.replace(/^\/+/, '')}`;
+}
+
+export function siteRoutePath(pathname = typeof window !== 'undefined' ? window.location.pathname : '/') {
+  const clean = String(pathname || '/');
+  if (SITE_BASE_PATH !== '/' && clean.startsWith(SITE_BASE_PATH)) {
+    return `/${clean.slice(SITE_BASE_PATH.length)}`;
+  }
+  if (SITE_BASE_PATH !== '/' && clean === SITE_BASE_PATH.slice(0, -1)) {
+    return '/';
+  }
+  return clean.startsWith('/') ? clean : `/${clean}`;
+}
+
 let cachedCatalogPromise = null;
 
 const EMERGENCY_FALLBACK = {
@@ -29,7 +62,7 @@ export async function loadDefaultCatalog(forceFresh = false) {
   if (cachedCatalogPromise && !forceFresh) return cachedCatalogPromise;
   const loader = (async () => {
     try {
-      const res = await fetch('/data/site-catalog.json', { cache: 'no-store' });
+      const res = await fetch(siteUrl('/data/site-catalog.json'), { cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     } catch {
@@ -59,9 +92,10 @@ export function escapeHtml(value) {
 
 export function safeImageUrl(url) {
   const raw = String(url || '').trim();
-  if (!raw) return '/assets/img/fallback-card.svg';
-  if (raw.startsWith('/') || raw.startsWith('https://') || raw.startsWith('http://')) {
+  if (!raw) return siteUrl('/assets/img/fallback-card.svg');
+  if (raw.startsWith('/')) return siteUrl(raw);
+  if (raw.startsWith('https://') || raw.startsWith('http://')) {
     return raw;
   }
-  return '/assets/img/fallback-card.svg';
+  return siteUrl('/assets/img/fallback-card.svg');
 }

@@ -1,5 +1,5 @@
 // Aven Theme CMS Hydrator & Dynamic Detail Renderer
-import { escapeHtml, safeImageUrl } from './site-data-default.js';
+import { escapeHtml, safeImageUrl, siteUrl } from './site-data-default.js';
 
 const ARROW_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>`;
 const PLUS_ICON = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path class="plus-vertical" d="M12 5v14"/></svg>`;
@@ -47,7 +47,7 @@ export function renderSimpleMarkdown(mdText = '') {
       .replace(/`([^`]+)`/g, '<code>$1</code>')
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)/g, '<a href="$2">$1</a>');
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)/g, (_, label, url) => `<a href="${escapeHtml(siteUrl(url))}">${label}</a>`);
 
   const closeList = () => {
     if (listType) {
@@ -108,7 +108,7 @@ export function setDynamicSeoMeta({ title, description, canonicalPath, imageUrl,
       link.rel = 'canonical';
       document.head.appendChild(link);
     }
-    link.href = `${window.location.origin}${canonicalPath}`;
+    link.href = `${window.location.origin}${siteUrl(canonicalPath)}`;
   }
   if (jsonLd) {
     let ld = document.getElementById('dynamic-jsonld');
@@ -123,13 +123,16 @@ export function setDynamicSeoMeta({ title, description, canonicalPath, imageUrl,
 }
 
 export function renderServiceCard(svc) {
-  const targetUrl = STATIC_SERVICE_SLUGS.has(svc.slug)
-    ? `/services/${encodeURIComponent(svc.slug)}/`
-    : `/services/detail.html?slug=${encodeURIComponent(svc.slug)}`;
+  const targetUrl = siteUrl(
+    STATIC_SERVICE_SLUGS.has(svc.slug)
+      ? `/services/${encodeURIComponent(svc.slug)}/`
+      : `/services/detail.html?slug=${encodeURIComponent(svc.slug)}`
+  );
+  const fallbackImg = escapeHtml(siteUrl('/assets/img/fallback-card.svg'));
   return `
     <article class="card card--media" data-spotlight>
       <a class="card__media" href="${targetUrl}" aria-label="${escapeHtml(svc.title)}">
-        <img src="${escapeHtml(safeImageUrl(svc.imageUrl))}" alt="${escapeHtml(svc.imageAlt || svc.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback-card.svg';">
+        <img src="${escapeHtml(safeImageUrl(svc.imageUrl))}" alt="${escapeHtml(svc.imageAlt || svc.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackImg}';">
       </a>
       <div class="card__body">
         <div class="cluster" style="--cluster:8px;">
@@ -148,13 +151,16 @@ export function renderServiceCard(svc) {
 }
 
 export function renderExploreCard(item) {
-  const targetUrl = STATIC_EXPLORE_SLUGS.has(item.slug)
-    ? `/explore/${encodeURIComponent(item.type)}/${encodeURIComponent(item.slug)}/`
-    : `/explore/detail.html?type=${encodeURIComponent(item.type)}&slug=${encodeURIComponent(item.slug)}`;
+  const targetUrl = siteUrl(
+    STATIC_EXPLORE_SLUGS.has(item.slug)
+      ? `/explore/${encodeURIComponent(item.type)}/${encodeURIComponent(item.slug)}/`
+      : `/explore/detail.html?type=${encodeURIComponent(item.type)}&slug=${encodeURIComponent(item.slug)}`
+  );
+  const fallbackImg = escapeHtml(siteUrl('/assets/img/fallback-card.svg'));
   return `
     <article class="card card--media" data-spotlight>
       <a class="card__media" href="${targetUrl}" aria-label="${escapeHtml(item.title)}">
-        <img src="${escapeHtml(safeImageUrl(item.imageUrl))}" alt="${escapeHtml(item.imageAlt || item.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback-card.svg';">
+        <img src="${escapeHtml(safeImageUrl(item.imageUrl))}" alt="${escapeHtml(item.imageAlt || item.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackImg}';">
       </a>
       <div class="card__body">
         <div class="cluster" style="--cluster:8px;">
@@ -173,13 +179,16 @@ export function renderExploreCard(item) {
 }
 
 export function renderLocationCard(loc) {
-  const targetUrl = STATIC_LOCATION_SLUGS.has(loc.slug)
-    ? `/locations/${encodeURIComponent(loc.slug)}/`
-    : `/locations/detail.html?slug=${encodeURIComponent(loc.slug)}`;
+  const targetUrl = siteUrl(
+    STATIC_LOCATION_SLUGS.has(loc.slug)
+      ? `/locations/${encodeURIComponent(loc.slug)}/`
+      : `/locations/detail.html?slug=${encodeURIComponent(loc.slug)}`
+  );
+  const fallbackImg = escapeHtml(siteUrl('/assets/img/fallback-card.svg'));
   return `
     <article class="card card--media" data-spotlight>
       <a class="card__media" href="${targetUrl}" aria-label="${escapeHtml(loc.name)}">
-        <img src="${escapeHtml(safeImageUrl(loc.imageUrl))}" alt="${escapeHtml(loc.imageAlt || loc.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback-card.svg';">
+        <img src="${escapeHtml(safeImageUrl(loc.imageUrl))}" alt="${escapeHtml(loc.imageAlt || loc.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackImg}';">
       </a>
       <div class="card__body">
         <div class="cluster" style="--cluster:8px;">
@@ -228,7 +237,7 @@ export function hydratePage(catalog) {
       .slice(0, 6)
       .map(
         (s, i) => `
-        <a class="service-row" href="${STATIC_SERVICE_SLUGS.has(s.slug) ? `/services/${encodeURIComponent(s.slug)}/` : `/services/detail.html?slug=${encodeURIComponent(s.slug)}`}">
+        <a class="service-row" href="${siteUrl(STATIC_SERVICE_SLUGS.has(s.slug) ? `/services/${encodeURIComponent(s.slug)}/` : `/services/detail.html?slug=${encodeURIComponent(s.slug)}`)}">
           <span class="index">${String(i + 1).padStart(2, '0')}</span>
           <h3>${escapeHtml(s.title)}</h3>
           <p>${escapeHtml(s.tagline)}</p>
@@ -303,7 +312,7 @@ export function hydratePage(catalog) {
           <div class="price-card__price">${escapeHtml(tier.price)} <small>/ ${escapeHtml(tier.cadence)}</small></div>
           <p class="small muted">${escapeHtml(tier.description)}</p>
           <ul>${(tier.features || []).map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>
-          <a class="button ${tier.highlighted ? 'button--primary' : 'button--secondary'}" href="/contact/?budget=${encodeURIComponent(tier.name)}">${escapeHtml(tier.ctaLabel || 'Choose Plan')}</a>
+          <a class="button ${tier.highlighted ? 'button--primary' : 'button--secondary'}" href="${siteUrl(`/contact/?budget=${encodeURIComponent(tier.name)}`)}">${escapeHtml(tier.ctaLabel || 'Choose Plan')}</a>
         </div>`
       )
       .join('');
@@ -575,14 +584,15 @@ function initTestimonialsDirectory(container, catalog) {
 
 function renderServiceDetailInto(root, svc, catalog) {
   const processSteps = catalog.site_config?.deliveryProcess || [];
+  const fallbackImg = escapeHtml(siteUrl('/assets/img/fallback-card.svg'));
   root.innerHTML = `
     <div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services/">Services</a> / <span>${escapeHtml(svc.title)}</span></nav>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${siteUrl('/')}">Home</a> / <a href="${siteUrl('/services/')}">Services</a> / <span>${escapeHtml(svc.title)}</span></nav>
       <p class="eyebrow eyebrow--rule">${escapeHtml(svc.category)}</p>
       <h1>${escapeHtml(svc.title)}</h1>
       <p class="lead mt-3">${escapeHtml(svc.tagline)}</p>
       <div class="aeo-box"><span class="aeo-box-label">At a glance</span><p>${escapeHtml(svc.quickAnswer || svc.tagline)}</p></div>
-      <div class="figure-zoom mt-4"><img class="aspect-16-9 cover" src="${escapeHtml(safeImageUrl(svc.imageUrl))}" alt="${escapeHtml(svc.imageAlt || svc.title)}" loading="eager" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback-card.svg';"></div>
+      <div class="figure-zoom mt-4"><img class="aspect-16-9 cover" src="${escapeHtml(safeImageUrl(svc.imageUrl))}" alt="${escapeHtml(svc.imageAlt || svc.title)}" loading="eager" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackImg}';"></div>
       <div class="detail-columns">
         <div>
           <h2>What is included</h2>
@@ -597,8 +607,8 @@ function renderServiceDetailInto(root, svc, catalog) {
           <h3 class="mt-4">Tools &amp; stack</h3>
           <div class="cluster mt-2" style="--cluster:8px;">${(svc.techStack || []).map((t) => `<span class="badge badge--accent">${escapeHtml(t)}</span>`).join('')}</div>
           <div class="cluster mt-4">
-            <a class="button button--primary" href="/contact/?service=${encodeURIComponent(svc.title)}">Start this project ${ARROW_ICON}</a>
-            <a class="button button--secondary" href="/pricing/">Estimate cost</a>
+            <a class="button button--primary" href="${siteUrl(`/contact/?service=${encodeURIComponent(svc.title)}`)}">Start this project ${ARROW_ICON}</a>
+            <a class="button button--secondary" href="${siteUrl('/pricing/')}">Estimate cost</a>
           </div>
         </div>
       </div>
@@ -609,9 +619,10 @@ function renderServiceDetailInto(root, svc, catalog) {
 }
 
 function renderExploreDetailInto(root, item) {
+  const fallbackImg = escapeHtml(siteUrl('/assets/img/fallback-card.svg'));
   root.innerHTML = `
     <div class="container container--narrow">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/explore/">Explore</a> / <a href="/explore/${escapeHtml(item.type)}/">${escapeHtml(item.type)}</a> / <span>${escapeHtml(item.title)}</span></nav>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${siteUrl('/')}">Home</a> / <a href="${siteUrl('/explore/')}">Explore</a> / <a href="${siteUrl(`/explore/${escapeHtml(item.type)}/`)}">${escapeHtml(item.type)}</a> / <span>${escapeHtml(item.title)}</span></nav>
       <p class="eyebrow eyebrow--rule">${escapeHtml(String(item.type).toUpperCase())} · ${escapeHtml(item.readTime || 'Insight')}</p>
       <h1>${escapeHtml(item.title)}</h1>
       <p class="lead mt-3">${escapeHtml(item.excerpt)}</p>
@@ -621,24 +632,25 @@ function renderExploreDetailInto(root, item) {
         ${item.metrics ? `<span class="badge badge--accent">${escapeHtml(item.metrics)}</span>` : ''}
       </div>
       <div class="aeo-box"><span class="aeo-box-label">Key summary</span><p>${escapeHtml(item.quickAnswer || item.excerpt)}</p></div>
-      <div class="figure-zoom mt-4"><img class="aspect-16-9 cover" src="${escapeHtml(safeImageUrl(item.imageUrl))}" alt="${escapeHtml(item.imageAlt || item.title)}" loading="eager" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback-card.svg';"></div>
+      <div class="figure-zoom mt-4"><img class="aspect-16-9 cover" src="${escapeHtml(safeImageUrl(item.imageUrl))}" alt="${escapeHtml(item.imageAlt || item.title)}" loading="eager" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackImg}';"></div>
       <div class="prose mt-5">${renderSimpleMarkdown(item.body || item.excerpt)}</div>
       <div class="cluster mt-5">
-        <a class="button button--primary" href="/contact/?topic=${encodeURIComponent(item.title)}">Build something similar ${ARROW_ICON}</a>
-        <a class="button button--secondary" href="/explore/${escapeHtml(item.type)}/">All ${escapeHtml(item.type)}</a>
+        <a class="button button--primary" href="${siteUrl(`/contact/?topic=${encodeURIComponent(item.title)}`)}">Build something similar ${ARROW_ICON}</a>
+        <a class="button button--secondary" href="${siteUrl(`/explore/${escapeHtml(item.type)}/`)}">All ${escapeHtml(item.type)}</a>
       </div>
     </div>
   `;
 }
 
 function renderLocationDetailInto(root, loc, catalog) {
+  const fallbackImg = escapeHtml(siteUrl('/assets/img/fallback-card.svg'));
   root.innerHTML = `
     <div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/locations/">Locations</a> / <span>${escapeHtml(loc.name)}</span></nav>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${siteUrl('/')}">Home</a> / <a href="${siteUrl('/locations/')}">Locations</a> / <span>${escapeHtml(loc.name)}</span></nav>
       <p class="eyebrow eyebrow--rule">${escapeHtml(loc.region)} · ${escapeHtml(loc.timezone)}</p>
       <h1>${escapeHtml(loc.headline || loc.name)}</h1>
       <p class="lead mt-3">${escapeHtml(loc.summary)}</p>
-      <div class="kathmandu-photo mt-4"><img src="${escapeHtml(safeImageUrl(loc.imageUrl))}" alt="${escapeHtml(loc.imageAlt || loc.name)}" loading="eager" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback-card.svg';"></div>
+      <div class="kathmandu-photo mt-4"><img src="${escapeHtml(safeImageUrl(loc.imageUrl))}" alt="${escapeHtml(loc.imageAlt || loc.name)}" loading="eager" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackImg}';"></div>
       <div class="detail-columns">
         <div>
           <h2>Local capabilities</h2>
@@ -647,7 +659,7 @@ function renderLocationDetailInto(root, loc, catalog) {
         <div>
           <h2>Industries we serve here</h2>
           <div class="cluster mt-2" style="--cluster:8px;">${(loc.topSectors || []).map((s) => `<span class="badge">${escapeHtml(s)}</span>`).join('')}</div>
-          <div class="mt-4"><a class="button button--primary" href="/contact/?location=${encodeURIComponent(loc.name)}">Start a project in ${escapeHtml(loc.name.split('(')[0].trim())} ${ARROW_ICON}</a></div>
+          <div class="mt-4"><a class="button button--primary" href="${siteUrl(`/contact/?location=${encodeURIComponent(loc.name)}`)}">Start a project in ${escapeHtml(loc.name.split('(')[0].trim())} ${ARROW_ICON}</a></div>
         </div>
       </div>
       <div class="mt-6"><h2>Available services</h2><div class="grid grid--3 mt-3">${(catalog.services || []).slice(0, 3).map(renderServiceCard).join('')}</div></div>

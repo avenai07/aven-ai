@@ -1,5 +1,5 @@
 // Shared Aven Theme Shell, Search Modal, Forms & Estimator for Aven AI
-import { escapeHtml, loadDefaultCatalog } from './site-data-default.js';
+import { escapeHtml, loadDefaultCatalog, siteUrl, siteRoutePath } from './site-data-default.js';
 import {
   loadMergedCatalog,
   submitLead,
@@ -153,10 +153,19 @@ function injectSharedChrome() {
   const footerEl = document.querySelector('[data-shared-footer]');
   if (footerEl) footerEl.innerHTML = FOOTER_MARKUP;
 
-  const current = window.location.pathname;
+  const rewriteLinks = (root) => {
+    root?.querySelectorAll('a[href^="/"]').forEach((a) => {
+      a.setAttribute('href', siteUrl(a.getAttribute('href')));
+    });
+  };
+  rewriteLinks(headerEl);
+  rewriteLinks(mobileDrawer);
+  rewriteLinks(footerEl);
+
+  const current = siteRoutePath(window.location.pathname);
   document.querySelectorAll('.primary-nav > a, .primary-nav .aven-nav-item > a, .mobile-menu nav a').forEach((a) => {
-    const href = a.getAttribute('href');
-    if (href === '/' ? current === '/' : current.startsWith(href)) {
+    const route = siteRoutePath(a.getAttribute('href'));
+    if (route === '/' ? current === '/' : current.startsWith(route)) {
       a.setAttribute('aria-current', 'page');
     }
   });
@@ -232,10 +241,10 @@ function initGlobalSearch(initialCatalog = {}) {
   let searchable = [];
   const setCatalog = (catalog = {}) => {
     searchable = [
-      ...(catalog.services || []).map((s) => ({ title: s.title, url: `/services/${s.slug}/`, type: 'Service', desc: s.tagline })),
-      ...(catalog.explore_items || []).map((e) => ({ title: e.title, url: `/explore/detail.html?type=${encodeURIComponent(e.type)}&slug=${encodeURIComponent(e.slug)}`, type: e.type.toUpperCase(), desc: e.excerpt })),
-      ...(catalog.locations || []).map((l) => ({ title: l.name, url: `/locations/${l.slug}/`, type: 'Location', desc: l.summary })),
-      ...(catalog.faqs || []).map((f) => ({ title: f.question, url: '/faq/', type: 'FAQ', desc: f.answer }))
+      ...(catalog.services || []).map((s) => ({ title: s.title, url: siteUrl(`/services/${s.slug}/`), type: 'Service', desc: s.tagline })),
+      ...(catalog.explore_items || []).map((e) => ({ title: e.title, url: siteUrl(`/explore/detail.html?type=${encodeURIComponent(e.type)}&slug=${encodeURIComponent(e.slug)}`), type: e.type.toUpperCase(), desc: e.excerpt })),
+      ...(catalog.locations || []).map((l) => ({ title: l.name, url: siteUrl(`/locations/${l.slug}/`), type: 'Location', desc: l.summary })),
+      ...(catalog.faqs || []).map((f) => ({ title: f.question, url: siteUrl('/faq/'), type: 'FAQ', desc: f.answer }))
     ];
     if (modal.classList.contains('open')) renderResults(input.value);
   };
@@ -271,7 +280,7 @@ function initGlobalSearch(initialCatalog = {}) {
           category: 'engagement',
           action: 'site_search',
           summary: `Visitor searched: "${term}"`,
-          page: window.location.pathname
+          page: siteRoutePath()
         });
       }, 900);
     }
@@ -395,7 +404,7 @@ function initFormsAndEstimator(catalog) {
       const serviceLabel = document.getElementById('est-service').selectedOptions[0]?.textContent || 'Digital Project';
       outEl.innerHTML = `$${low.toLocaleString()} – $${high.toLocaleString()} <small>/ estimated</small>`;
       if (ctaEl) {
-        ctaEl.href = `/contact/?service=${encodeURIComponent(serviceLabel)}&budget=${encodeURIComponent(`$${low.toLocaleString()} - $${high.toLocaleString()}`)}`;
+        ctaEl.href = siteUrl(`/contact/?service=${encodeURIComponent(serviceLabel)}&budget=${encodeURIComponent(`$${low.toLocaleString()} - $${high.toLocaleString()}`)}`);
       }
     };
     let estTimer = null;
@@ -442,13 +451,14 @@ function boot() {
   initFirebaseAnalytics();
   const updateSearchCatalog = initGlobalSearch({});
 
-  if (!window.location.pathname.startsWith('/admin')) {
+  const routePath = siteRoutePath();
+  if (!routePath.startsWith('/admin')) {
     const devClass = window.innerWidth <= 860 ? 'mobile' : 'laptop/desktop';
     logUserActivity({
       category: 'visit',
       action: 'page_view',
-      summary: `Viewed ${window.location.pathname} (${devClass})`,
-      page: window.location.pathname,
+      summary: `Viewed ${routePath} (${devClass})`,
+      page: routePath,
       details: document.referrer ? `From ${document.referrer}` : 'Direct visit'
     });
   }

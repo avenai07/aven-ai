@@ -1,5 +1,5 @@
 // Floating Customer Assistant powered by NVIDIA Nemotron 3 Ultra 550B
-import { escapeHtml } from './site-data-default.js';
+import { escapeHtml, siteUrl, siteRoutePath } from './site-data-default.js';
 import { logChatInteraction } from './firebase-client.js';
 
 const ROUTE_LABELS = {
@@ -80,7 +80,8 @@ function formatInlineMarkdown(raw) {
   const placeholders = [];
   s = s.replace(/\[([^\]]+)\]\((\/[^\s)]+|https?:\/\/[^\s)]+)\)/g, (_, label, url) => {
     const token = `__AVENLINK_${placeholders.length}__`;
-    placeholders.push(`<a href="${url}">${label}</a>`);
+    const href = url.startsWith('/') ? siteUrl(url) : url;
+    placeholders.push(`<a href="${escapeHtml(href)}">${label}</a>`);
     return token;
   });
 
@@ -88,7 +89,7 @@ function formatInlineMarkdown(raw) {
     /(^|[\s(])(\/(?:services|explore|pricing|locations|faq|testimonials|about|contact|privacy-policy|terms)(?:\/[a-z0-9-]*)?\/?)/gi,
     (_, prefix, path) => {
       const nice = ROUTE_LABELS[path] || path;
-      return `${prefix}<a href="${path}">${escapeHtml(nice)}</a>`;
+      return `${prefix}<a href="${escapeHtml(siteUrl(path))}">${escapeHtml(nice)}</a>`;
     }
   );
 
@@ -152,9 +153,9 @@ function extractActionLinks(text) {
   const chips = [];
   for (const m of matches) {
     const clean = m.endsWith('/') ? m : `${m}/`;
-    if (seen.has(clean) || clean === window.location.pathname) continue;
+    if (seen.has(clean) || clean === siteRoutePath()) continue;
     seen.add(clean);
-    chips.push({ url: clean, label: ROUTE_LABELS[clean] || clean });
+    chips.push({ url: siteUrl(clean), label: ROUTE_LABELS[clean] || clean });
     if (chips.length >= 2) break;
   }
   return chips;
@@ -231,7 +232,7 @@ export function initChatbotWidget(catalog) {
     </header>
     <div class="aven-chat-context-bar">
       <span>Viewing: <strong>${escapeHtml(document.title.split('—')[0].trim().slice(0, 32))}</strong></span>
-      <a href="/contact/">Get a Proposal →</a>
+      <a href="${escapeHtml(siteUrl('/contact/'))}">Get a Proposal →</a>
     </div>
     <div class="aven-chat-messages" id="aven-chat-messages" aria-live="polite"></div>
     <div class="aven-chat-chips" id="aven-chat-chips"></div>
@@ -379,7 +380,7 @@ export function initChatbotWidget(catalog) {
       `   - Ending: 1 friendly clarifying question (e.g. asking what they want to build or their timeline), optionally mentioning 1–2 relevant routes like [Services](/services/) or [Pricing](/pricing/).`,
       `5. Never invent prices, timelines, or claims outside the catalog below.`,
       ``,
-      `CURRENT PAGE: ${window.location.pathname} — ${document.title}`,
+      `CURRENT PAGE: ${siteRoutePath()} — ${document.title}`,
       `PAGE EXCERPT: ${pageExcerpt}`,
       `\nAVEN AI CATALOG:\n${knowledgeBrief}`
     ].join('\n');
@@ -460,7 +461,7 @@ export function initChatbotWidget(catalog) {
       logChatInteraction({
         userMessage: userText,
         assistantReply: fullReply || chatStatus,
-        pagePath: window.location.pathname,
+        pagePath: siteRoutePath(),
         deepThinking,
         latencyMs: Math.round(performance.now() - startedAt),
         status: chatStatus

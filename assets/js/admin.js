@@ -1,5 +1,5 @@
 // Aven AI No-Code Admin Studio: Firestore CRUD + Nemotron 550B AI Generator + Online Image Preview + GitHub API Direct Publisher
-import { escapeHtml, safeImageUrl, slugify } from './site-data-default.js';
+import { escapeHtml, safeImageUrl, slugify, siteUrl } from './site-data-default.js';
 import {
   loadMergedCatalog,
   upsertCmsDoc,
@@ -205,7 +205,7 @@ function wireImagePreview(urlInputId, previewImgId, statusElId) {
   const update = () => {
     const url = input.value.trim();
     if (!url) {
-      img.src = '/assets/img/fallback-card.svg';
+      img.src = siteUrl('/assets/img/fallback-card.svg');
       statusEl.textContent = 'Using default fallback SVG until an online image URL is entered.';
       return;
     }
@@ -215,7 +215,7 @@ function wireImagePreview(urlInputId, previewImgId, statusElId) {
     };
     img.onerror = () => {
       statusEl.innerHTML = `<span class="badge" style="color:var(--danger);">Failed to load remote image URL (check HTTPS / CORS / URL)</span>`;
-      img.src = '/assets/img/fallback-card.svg';
+      img.src = siteUrl('/assets/img/fallback-card.svg');
     };
     img.src = safeImageUrl(url);
   };
@@ -314,7 +314,7 @@ function renderEditor() {
             <div class="field"><label for="f-img">Online Image URL (https://...)</label><input id="f-img" class="input" type="url" placeholder="https://example.com/service-cover.jpg" value="${escapeHtml(item.imageUrl || '')}"></div>
             <div class="field"><label for="f-imgalt">SEO Image Alt Text</label><input id="f-imgalt" class="input" value="${escapeHtml(item.imageAlt || '')}"></div>
           </div>
-          <div class="image-preview-frame"><img id="f-img-preview" alt="Service preview" src="/assets/img/fallback-card.svg"></div>
+          <div class="image-preview-frame"><img id="f-img-preview" alt="Service preview" src="${escapeHtml(siteUrl('/assets/img/fallback-card.svg'))}"></div>
           <div id="f-img-status" style="font-size:0.8rem;"></div>
         </div>
         <div class="form-grid form-grid-2">
@@ -425,7 +425,7 @@ function renderEditor() {
             <div class="field"><label for="f-img">Online Cover Image URL</label><input id="f-img" class="input" type="url" placeholder="https://example.com/cover.jpg" value="${escapeHtml(item.imageUrl || '')}"></div>
             <div class="field"><label for="f-imgalt">SEO Image Alt Text</label><input id="f-imgalt" class="input" value="${escapeHtml(item.imageAlt || '')}"></div>
           </div>
-          <div class="image-preview-frame"><img id="f-img-preview" alt="Explore preview" src="/assets/img/fallback-card.svg"></div>
+          <div class="image-preview-frame"><img id="f-img-preview" alt="Explore preview" src="${escapeHtml(siteUrl('/assets/img/fallback-card.svg'))}"></div>
           <div id="f-img-status" style="font-size:0.8rem;"></div>
         </div>
         <div class="form-grid form-grid-2">
@@ -525,7 +525,7 @@ function renderEditor() {
             <div class="field"><label for="f-img">Online Banner Image URL</label><input id="f-img" class="input" type="url" value="${escapeHtml(item.imageUrl || '')}"></div>
             <div class="field"><label for="f-imgalt">Image Alt Text</label><input id="f-imgalt" class="input" value="${escapeHtml(item.imageAlt || '')}"></div>
           </div>
-          <div class="image-preview-frame"><img id="f-img-preview" alt="Location preview" src="/assets/img/fallback-card.svg"></div>
+          <div class="image-preview-frame"><img id="f-img-preview" alt="Location preview" src="${escapeHtml(siteUrl('/assets/img/fallback-card.svg'))}"></div>
           <div id="f-img-status" style="font-size:0.8rem;"></div>
         </div>
         <div class="form-grid form-grid-2">
@@ -1117,7 +1117,7 @@ function renderList() {
           (item) => `
         <div class="admin-row">
           <div class="admin-row-info">
-            ${imgFn ? `<img class="admin-row-thumb" src="${escapeHtml(safeImageUrl(imgFn(item)))}" alt="" referrerpolicy="no-referrer" onerror="this.src='/assets/img/fallback-card.svg';">` : ''}
+            ${imgFn ? `<img class="admin-row-thumb" src="${escapeHtml(safeImageUrl(imgFn(item)))}" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${escapeHtml(siteUrl('/assets/img/fallback-card.svg'))}';">` : ''}
             <div>
               <strong style="display:block;">${escapeHtml(titleFn(item))}</strong>
               <small style="color:var(--ink-muted);">${escapeHtml(subFn(item) || '')} ${item._source ? `• ${item._source}` : ''}</small>

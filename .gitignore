@@ -1,6 +1,7 @@
 nvidia_api_keys_and details.txt
 github_tokens.txt
 workers/chat-proxy.js
+secrets/
 *tokens*.txt
 *keys*.txt
 .env

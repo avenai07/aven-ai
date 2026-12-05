@@ -48,17 +48,23 @@ for (const file of htmlFiles) {
     }
   }
 
-  // Check local href / src targets exist
-  const attrMatches = html.matchAll(/(?:href|src)="(\/[^"?#]+)"/gi);
+  // Check local href / src targets exist (supports both root / and depth-relative paths)
+  const attrMatches = html.matchAll(/(?:href|src)="([^"#]+)"/gi);
   for (const m of attrMatches) {
+    const rawUrl = m[1].trim();
+    if (!rawUrl || /^(?:https?:|mailto:|tel:|data:|javascript:|\/\/)/i.test(rawUrl)) continue;
+    const cleanUrl = rawUrl.split('?')[0].split('#')[0];
+    if (!cleanUrl || cleanUrl.startsWith('/api/')) continue;
     checkedLinks += 1;
-    const urlPath = m[1];
-    if (urlPath.startsWith('/api/')) continue;
-    const targetRel = urlPath.replace(/^\/+/, '');
-    const direct = path.join(ROOT_DIR, targetRel);
-    const dirIndex = path.join(ROOT_DIR, targetRel, 'index.html');
+    let direct;
+    if (cleanUrl.startsWith('/')) {
+      direct = path.join(ROOT_DIR, cleanUrl.replace(/^\/+/, ''));
+    } else {
+      direct = path.resolve(path.dirname(file), cleanUrl);
+    }
+    const dirIndex = path.join(direct, 'index.html');
     if (!fs.existsSync(direct) && !fs.existsSync(dirIndex)) {
-      failures.push(`${rel}: broken internal path ${urlPath}`);
+      failures.push(`${rel}: broken internal path ${rawUrl}`);
     }
   }
 }

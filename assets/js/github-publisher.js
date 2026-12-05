@@ -75,8 +75,18 @@ async function ghRequest(url, token, options = {}) {
   return data;
 }
 
+function hasLocalDevProxy() {
+  return (
+    typeof window !== 'undefined' &&
+    /^(?:localhost|127\.0\.0\.1|0\.0\.0\.0)$/i.test(window.location.hostname)
+  );
+}
+
 export async function getGithubProxyStatus(cfg = loadGithubConfig(), force = false) {
   if (!force && cachedProxyStatus) return cachedProxyStatus;
+  if (!hasLocalDevProxy()) {
+    return { connected: false, hasServerToken: false, owner: cfg.owner, repo: cfg.repo, branch: cfg.branch };
+  }
   try {
     const q = new URLSearchParams({
       owner: cfg.owner || DEFAULT_GITHUB_CONFIG.owner,
@@ -283,6 +293,9 @@ export async function deleteGithubFile(cfg = loadGithubConfig(), filePath, commi
 }
 
 export async function syncFilesToLocalDisk(files = []) {
+  if (!hasLocalDevProxy()) {
+    throw new Error('Local disk sync only runs when connected to the local preview server.');
+  }
   const res = await fetch('/api/local/sync', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

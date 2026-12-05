@@ -2,13 +2,13 @@
   "name": "Aven AI — Digital Services & AI Engineering",
   "short_name": "Aven AI",
   "description": "Full-spectrum digital services across AI, software engineering, cloud, design, marketing, and cybersecurity for every industry sector.",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#0F172A",
   "theme_color": "#4F46E5",
   "icons": [
     {
-      "src": "/assets/img/favicon.svg",
+      "src": "assets/img/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }

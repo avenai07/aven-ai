@@ -185,8 +185,17 @@ export function buildLlmsFullTxt(catalog) {
   return sections.join('\n\n') + '\n';
 }
 
-function pageShellHtml({ title, description, canonicalUrl, imageUrl, breadcrumbJson, entityJson, extraJson, mainHtml }) {
-  const safeImg = safeImageUrl(imageUrl);
+function relHref(rootPath, relPrefix) {
+  const clean = String(rootPath || '/');
+  if (/^https?:\/\//i.test(clean)) return clean;
+  if (clean === '/') return relPrefix || './';
+  return `${relPrefix}${clean.replace(/^\/+/, '')}`;
+}
+
+function pageShellHtml({ title, description, canonicalUrl, imageUrl, breadcrumbJson, entityJson, extraJson, mainHtml, relPrefix = '../../' }) {
+  const metaImg = /^https?:\/\//i.test(String(imageUrl || ''))
+    ? imageUrl
+    : `https://project-0ai.web.app${String(imageUrl || '/assets/img/fallback-card.svg').startsWith('/') ? imageUrl || '/assets/img/fallback-card.svg' : `/${imageUrl}`}`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -199,13 +208,13 @@ function pageShellHtml({ title, description, canonicalUrl, imageUrl, breadcrumbJ
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
-  <meta property="og:image" content="${escapeHtml(safeImg)}">
+  <meta property="og:image" content="${escapeHtml(metaImg)}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/assets/img/theme/favicon.png" type="image/png">
-  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="${relPrefix}assets/img/theme/favicon.png" type="image/png">
+  <link rel="manifest" href="${relPrefix}manifest.webmanifest">
   <script>document.documentElement.classList.add('aven-js');</script>
-  <link rel="stylesheet" href="/assets/theme/aven.min.css">
-  <link rel="stylesheet" href="/assets/css/aven-addons.css">
+  <link rel="stylesheet" href="${relPrefix}assets/theme/aven.min.css">
+  <link rel="stylesheet" href="${relPrefix}assets/css/aven-addons.css">
   <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [breadcrumbJson, entityJson, extraJson].filter(Boolean) })}</script>
 </head>
 <body class="aven">
@@ -215,18 +224,18 @@ function pageShellHtml({ title, description, canonicalUrl, imageUrl, breadcrumbJ
   <main id="main-content">
     ${mainHtml}
     <section class="closing dark">
-      <img src="/assets/img/theme/twilight.webp" alt="" loading="lazy">
+      <img src="${relPrefix}assets/img/theme/twilight.webp" alt="" loading="lazy">
       <div class="container closing-inner">
         <h2 data-reveal>Tell us about your project.</h2>
         <p data-reveal style="--delay:100ms">Based in Kathmandu, delivering across all of Nepal and remote worldwide.</p>
-        <a class="button button--primary" href="/contact/" data-reveal style="--delay:200ms">Start a project ${ARROW_SVG}</a>
+        <a class="button button--primary" href="${relPrefix}contact/" data-reveal style="--delay:200ms">Start a project ${ARROW_SVG}</a>
       </div>
     </section>
   </main>
   <footer class="site-footer dark" data-shared-footer></footer>
-  <script src="/assets/theme/aven.js" defer></script>
-  <script src="/assets/js/chat-config.js"></script>
-  <script type="module" src="/assets/js/app.js"></script>
+  <script src="${relPrefix}assets/theme/aven.js" defer></script>
+  <script src="${relPrefix}assets/js/chat-config.js"></script>
+  <script type="module" src="${relPrefix}assets/js/app.js"></script>
 </body>
 </html>
 `;
@@ -262,11 +271,13 @@ function staticMarkdown(mdText = '') {
 export function buildServiceStaticHtml(svc, catalog) {
   const origin = baseDomain(catalog);
   const canonicalUrl = `${origin}/services/${svc.slug}/`;
+  const relPrefix = '../../';
+  const imgSrc = relHref(svc.imageUrl || '/assets/img/fallback-card.svg', relPrefix);
   const steps = catalog.site_config?.deliveryProcess || [];
   const mainHtml = `
     <section class="page-intro dark">
       <div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services/">Services</a> / <span>${escapeHtml(svc.title)}</span></nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${relPrefix}">Home</a> / <a href="${relPrefix}services/">Services</a> / <span>${escapeHtml(svc.title)}</span></nav>
         <p class="eyebrow eyebrow--rule">${escapeHtml(svc.category)}</p>
         <h1>${escapeHtml(svc.title)}</h1>
         <p class="lead page-description">${escapeHtml(svc.tagline)}</p>
@@ -275,7 +286,7 @@ export function buildServiceStaticHtml(svc, catalog) {
     <section class="paper section-pad" data-service-slug="${escapeHtml(svc.slug)}">
       <div class="container">
         <div class="aeo-box"><span class="aeo-box-label">At a glance</span><p>${escapeHtml(svc.quickAnswer || svc.tagline)}</p></div>
-        <div class="figure-zoom mt-4"><img class="aspect-16-9 cover" src="${escapeHtml(safeImageUrl(svc.imageUrl))}" alt="${escapeHtml(svc.imageAlt || svc.title)}" loading="eager" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback-card.svg';"></div>
+        <div class="figure-zoom mt-4"><img class="aspect-16-9 cover" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(svc.imageAlt || svc.title)}" loading="eager" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${relPrefix}assets/img/fallback-card.svg';"></div>
         <div class="detail-columns">
           <div>
             <h2>What is included</h2>
@@ -290,8 +301,8 @@ export function buildServiceStaticHtml(svc, catalog) {
             <h3 class="mt-4">Tools &amp; stack</h3>
             <div class="cluster mt-2" style="--cluster:8px;">${(svc.techStack || []).map((t) => `<span class="badge badge--accent">${escapeHtml(t)}</span>`).join('')}</div>
             <div class="cluster mt-4">
-              <a class="button button--primary" href="/contact/?service=${encodeURIComponent(svc.title)}">Start this project ${ARROW_SVG}</a>
-              <a class="button button--secondary" href="/pricing/">Estimate pricing</a>
+              <a class="button button--primary" href="${relPrefix}contact/?service=${encodeURIComponent(svc.title)}">Start this project ${ARROW_SVG}</a>
+              <a class="button button--secondary" href="${relPrefix}pricing/">Estimate pricing</a>
             </div>
           </div>
         </div>
@@ -313,6 +324,7 @@ export function buildServiceStaticHtml(svc, catalog) {
     description: svc.quickAnswer || svc.tagline,
     canonicalUrl,
     imageUrl: svc.imageUrl,
+    relPrefix,
     breadcrumbJson: {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -337,11 +349,13 @@ export function buildServiceStaticHtml(svc, catalog) {
 export function buildExploreStaticHtml(item, catalog) {
   const origin = baseDomain(catalog);
   const canonicalUrl = `${origin}/explore/${item.type}/${item.slug}/`;
+  const relPrefix = '../../../';
+  const imgSrc = relHref(item.imageUrl || '/assets/img/fallback-card.svg', relPrefix);
   const schemaType = item.type === 'news' ? 'NewsArticle' : item.type === 'research' ? 'ScholarlyArticle' : 'Article';
   const mainHtml = `
     <section class="page-intro dark">
       <div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/explore/">Explore</a> / <a href="/explore/${escapeHtml(item.type)}/">${escapeHtml(item.type)}</a> / <span>${escapeHtml(item.title)}</span></nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${relPrefix}">Home</a> / <a href="${relPrefix}explore/">Explore</a> / <a href="${relPrefix}explore/${escapeHtml(item.type)}/">${escapeHtml(item.type)}</a> / <span>${escapeHtml(item.title)}</span></nav>
         <p class="eyebrow eyebrow--rule">${escapeHtml(item.type.toUpperCase())} · ${escapeHtml(item.readTime || 'Insight')}</p>
         <h1>${escapeHtml(item.title)}</h1>
         <p class="lead page-description">${escapeHtml(item.excerpt)}</p>
@@ -355,11 +369,11 @@ export function buildExploreStaticHtml(item, catalog) {
           ${item.metrics ? `<span class="badge badge--accent">${escapeHtml(item.metrics)}</span>` : ''}
         </div>
         <div class="aeo-box"><span class="aeo-box-label">Key summary</span><p>${escapeHtml(item.quickAnswer || item.excerpt)}</p></div>
-        <div class="figure-zoom mt-4"><img class="aspect-16-9 cover" src="${escapeHtml(safeImageUrl(item.imageUrl))}" alt="${escapeHtml(item.imageAlt || item.title)}" loading="eager" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback-card.svg';"></div>
+        <div class="figure-zoom mt-4"><img class="aspect-16-9 cover" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.imageAlt || item.title)}" loading="eager" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${relPrefix}assets/img/fallback-card.svg';"></div>
         <div class="prose mt-5">${staticMarkdown(item.body || item.excerpt)}</div>
         <div class="cluster mt-5">
-          <a class="button button--primary" href="/contact/?topic=${encodeURIComponent(item.title)}">Discuss this project ${ARROW_SVG}</a>
-          <a class="button button--secondary" href="/explore/${escapeHtml(item.type)}/">More ${escapeHtml(item.type)}</a>
+          <a class="button button--primary" href="${relPrefix}contact/?topic=${encodeURIComponent(item.title)}">Discuss this project ${ARROW_SVG}</a>
+          <a class="button button--secondary" href="${relPrefix}explore/${escapeHtml(item.type)}/">More ${escapeHtml(item.type)}</a>
         </div>
       </div>
     </article>
@@ -370,6 +384,7 @@ export function buildExploreStaticHtml(item, catalog) {
     description: item.quickAnswer || item.excerpt,
     canonicalUrl,
     imageUrl: item.imageUrl,
+    relPrefix,
     breadcrumbJson: {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -393,10 +408,12 @@ export function buildExploreStaticHtml(item, catalog) {
 export function buildLocationStaticHtml(loc, catalog) {
   const origin = baseDomain(catalog);
   const canonicalUrl = `${origin}/locations/${loc.slug}/`;
+  const relPrefix = '../../';
+  const imgSrc = relHref(loc.imageUrl || '/assets/img/fallback-card.svg', relPrefix);
   const mainHtml = `
     <section class="page-intro dark">
       <div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/locations/">Locations</a> / <span>${escapeHtml(loc.name)}</span></nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${relPrefix}">Home</a> / <a href="${relPrefix}locations/">Locations</a> / <span>${escapeHtml(loc.name)}</span></nav>
         <p class="eyebrow eyebrow--rule">${escapeHtml(loc.region)} · ${escapeHtml(loc.timezone)}</p>
         <h1>${escapeHtml(loc.headline || loc.name)}</h1>
         <p class="lead page-description">${escapeHtml(loc.summary)}</p>
@@ -404,7 +421,7 @@ export function buildLocationStaticHtml(loc, catalog) {
     </section>
     <section class="paper section-pad" data-location-slug="${escapeHtml(loc.slug)}">
       <div class="container">
-        <div class="kathmandu-photo"><img src="${escapeHtml(safeImageUrl(loc.imageUrl))}" alt="${escapeHtml(loc.imageAlt || loc.name)}" loading="eager" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/assets/img/fallback-card.svg';"></div>
+        <div class="kathmandu-photo"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(loc.imageAlt || loc.name)}" loading="eager" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${relPrefix}assets/img/fallback-card.svg';"></div>
         <div class="detail-columns">
           <div>
             <h2>Local readiness &amp; support</h2>
@@ -413,7 +430,7 @@ export function buildLocationStaticHtml(loc, catalog) {
           <div>
             <h2>Industries we work with here</h2>
             <div class="cluster mt-2" style="--cluster:8px;">${(loc.topSectors || []).map((s) => `<span class="badge">${escapeHtml(s)}</span>`).join('')}</div>
-            <div class="mt-4"><a class="button button--primary" href="/contact/?location=${encodeURIComponent(loc.name)}">Start a project here ${ARROW_SVG}</a></div>
+            <div class="mt-4"><a class="button button--primary" href="${relPrefix}contact/?location=${encodeURIComponent(loc.name)}">Start a project here ${ARROW_SVG}</a></div>
           </div>
         </div>
       </div>
@@ -425,6 +442,7 @@ export function buildLocationStaticHtml(loc, catalog) {
     description: loc.summary,
     canonicalUrl,
     imageUrl: loc.imageUrl,
+    relPrefix,
     breadcrumbJson: {
       '@type': 'BreadcrumbList',
       itemListElement: [
